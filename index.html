@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>바이브코딩 능력평가 - 사장님의 예약 페이지 | 루미 오락실</title>
+<meta name="description" content="마라탕집 예약 페이지로 보는 나의 바이브코딩 실력">
+<meta name="author" content="lumimori38">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="루미 오락실">
+<meta property="og:title" content="바이브코딩 능력평가 - 사장님의 예약 페이지 | 루미 오락실">
+<meta property="og:description" content="마라탕집 예약 페이지로 보는 나의 바이브코딩 실력">
+<meta property="og:url" content="https://lumimori38.github.io/vibe-exam/">
+<meta property="og:image" content="https://lumimori38.github.io/vibe-exam/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@lumimori38">
+<meta name="twitter:creator" content="@lumimori38">
+<meta name="twitter:title" content="바이브코딩 능력평가 - 사장님의 예약 페이지 | 루미 오락실">
+<meta name="twitter:description" content="마라탕집 예약 페이지로 보는 나의 바이브코딩 실력">
+<meta name="twitter:image" content="https://lumimori38.github.io/vibe-exam/og-image.png">
+<link rel="canonical" href="https://lumimori38.github.io/vibe-exam/">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&family=Nanum+Gothic+Coding:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:#f4f5f7;font:14px/1.55 'Noto Sans KR',sans-serif;color:#0f1115;word-break:keep-all;overflow-x:clip}
+button{font:inherit;cursor:pointer;border:0;padding:0;background:none;color:inherit}
+#ph{display:block;width:100%;max-width:430px;margin:0 auto;background:#f4f5f7;min-height:100vh;position:relative}
+
+/* ---------- 미션 ---------- */
+.hd{display:flex;justify-content:space-between;align-items:center;padding:12px 14px 6px}
+.hd b{font-size:15px}
+.hd span{font:700 12px 'Nanum Gothic Coding';color:#2f5bea}
+.msg{display:flex;gap:9px;padding:6px 14px 10px;align-items:flex-start}
+.msg svg{width:36px;height:36px;flex:none}
+.msg .nm{font-size:11px;color:#777;margin-bottom:1px}
+.msg .tx{font-size:14px;line-height:1.5}
+.msg .re{animation:pop .3s}
+.bw{margin:0 14px;background:#fff;border:1px solid #d5d8de}
+.bar{display:flex;align-items:center;gap:8px;padding:7px 10px;border-bottom:1px solid #e3e5ea}
+.dots{display:flex;gap:5px}.dots i{width:8px;height:8px;border-radius:50%;background:#d5d8de}
+.url{flex:1;background:#f1f2f5;font:12px 'Nanum Gothic Coding';color:#555;padding:4px 8px;white-space:nowrap;overflow:hidden}
+.vp{height:290px;position:relative;overflow:hidden}
+.hint{padding:10px 14px 0;font-size:12px;color:#555}
+.tray{display:flex;flex-wrap:wrap;gap:6px;padding:8px 14px 10px}
+.tk{font:13px 'Nanum Gothic Coding';background:#fff;border:1px solid #c9cdd5;padding:6px 9px;display:inline-flex;gap:5px;align-items:center;transition:background .12s}
+.tk::before{content:'+';color:#2f5bea;font-weight:700}
+.tk.on{background:#2f5bea;border-color:#2f5bea;color:#fff}
+.tk.on::before{content:'−';color:#fff}
+.tk:disabled{cursor:default}
+.dock{display:flex;align-items:center;justify-content:space-between;margin:0 14px;background:#fff;border:1.5px solid #0f1115;padding-left:12px;min-height:51px}
+.dock .lb{font-size:12px;color:#555;display:flex;align-items:center;gap:8px}
+.slots{display:flex;gap:3px}.slots i{width:12px;height:12px;border:1.5px solid #c9cdd5;display:block}
+.slots i.on{background:#2f5bea;border-color:#2f5bea}
+.go{height:48px;padding:0 18px;background:#0f1115;color:#fff;font-weight:700;font-size:15px;flex:none}
+.go:disabled{background:#c9cdd5}
+.acc{flex:1;padding-right:12px}
+.acc .t{display:flex;align-items:baseline;gap:6px;font-size:12px;color:#555}
+.acc .t b{font-size:22px;color:#0f1115;line-height:1.2}
+.acc s{display:block;height:5px;background:#e3e5ea;position:relative;margin-top:3px}
+.acc s i{position:absolute;inset:0 auto 0 0;background:#2f5bea;animation:grow .8s ease-out both}
+@keyframes grow{from{width:0}}
+
+/* 미리보기 속 예약 페이지 */
+.st{background:#fff;color:#222;height:100%;overflow:hidden;position:relative;font:13px/1.4 'Noto Sans KR',sans-serif}
+.st .w{padding:14px 16px}
+.st h4{margin:0;font-size:18px;font-weight:700}
+.st .hr{font-size:11px;color:#888;margin:2px 0 8px}
+.st .f{display:flex;align-items:center;gap:8px;margin:7px 0;position:relative}
+.st .f>span:first-child{width:34px;font-size:12px;color:#666;flex:none}
+.st .box{display:inline-block;width:110px;height:26px;border:1px solid #aaa;font-size:12px;color:#222;padding:3px 7px;text-align:left;cursor:pointer}
+.st .box:empty::after{content:'선택';color:#aaa}
+.st .lk{display:inline-block;margin-top:8px;color:#1a0dab;text-decoration:underline;font-size:13px;cursor:pointer}
+.st .lk:active{color:#681da8}
+.st .stp{display:flex;align-items:center;border:1px solid #ccc;animation:pop .25s}
+.st .stp b{width:24px;text-align:center;font-weight:400}
+.st .stp em{font-style:normal;padding:0 10px;border-left:1px solid #ccc;border-right:1px solid #ccc}
+.st .btn{display:block;width:100%;margin-top:10px;background:#d7261e;color:#fff;text-align:center;font-weight:700;font-size:15px;padding:10px 0;animation:pop .25s}
+.st .pop{position:absolute;left:42px;top:30px;z-index:3;background:#fff;border:1px solid #888;width:200px;max-height:150px;overflow-y:auto;font-size:12px}
+.st .pop button{display:block;width:100%;text-align:left;padding:5px 9px;border-bottom:1px solid #eee}
+.st .pop button.off{color:#c3c3c3;text-decoration:line-through;cursor:default}
+.st .pop button.today{font-weight:700}
+.st .pop.cal{display:grid;grid-template-columns:repeat(7,1fr);width:220px;padding:4px}
+.st .pop.cal button{text-align:center;border:0;padding:5px 0}
+.st .pop.cal .dw{font-size:10px;color:#999;text-align:center}
+.st .err{background:#fde8e6;color:#b3261e;font-size:10.5px;padding:5px 16px}
+.st .note{font-size:10.5px;color:#888;margin-top:4px}
+.st .fx{background:linear-gradient(90deg,#ff2,#f3c,#2ef,#ff2);font-weight:900;text-align:center;font-size:12px;letter-spacing:.2em;padding:5px 0;font-style:italic}
+.st.fxo h4{font-style:italic;color:#e0b000}
+.st .gate{position:absolute;inset:0;background:rgba(255,255,255,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;z-index:4}
+.st .gate b{font-size:14px}
+.st .gate span{border:1px solid #222;padding:6px 14px;font-size:12px}
+.st .gate small{font-size:11px;color:#888}
+.st .ok{position:absolute;inset:0;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;z-index:5;animation:pop .25s}
+.st .ok b{font-size:17px}
+.st .ok span{font-size:12px;color:#666}
+
+/* ---------- 결과 ---------- */
+.rs{padding:20px 16px 0}
+.sec{background:#fff;border:1px solid #d5d8de;margin:0 0 10px;padding:14px}
+.sec h3{margin:0 0 10px;font-size:15px;font-weight:800;color:#0f1115}
+.sec h3 small{font-weight:400;font-size:12px;color:#888;margin-left:4px}
+.hero .k{font:12px 'Nanum Gothic Coding';color:#2f5bea}
+.hero h2{margin:2px 0 6px;font-size:30px;line-height:1.2;font-weight:900}
+.hero p{margin:0;font-size:15px}
+.tot{display:flex;align-items:baseline;gap:6px;margin:14px 0 6px}
+.tot b{font-size:46px;line-height:1;font-weight:900}
+.tot span{font-size:14px;color:#555}
+.lv{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;margin-top:6px}
+.lv div{font-size:11px;color:#999;border-top:4px solid #e3e5ea;padding-top:4px}
+.lv div.on{color:#0f1115;font-weight:700;border-color:#2f5bea}
+.radw{display:flex;justify-content:center}
+.radw svg{width:100%;max-width:340px;height:auto}
+.axl{display:grid;grid-template-columns:1fr 1fr;column-gap:14px;margin-top:4px}
+.axl div{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-top:1px solid #eef0f3;font-size:13px}
+.axl small{display:block;font-size:11px;color:#888}
+.axl b{font-size:16px}
+.axl b.top{color:#2f5bea}
+.desc p{margin:0 0 12px;font-size:14px;line-height:1.75}
+.desc p:last-child{margin:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 10px}
+.two .sec{margin:0}
+.two .sec h3{font-size:12px;font-weight:700;color:#2f5bea;margin:0 0 3px}
+.two h4{margin:0 0 4px;font-size:14px;font-weight:700;line-height:1.4;color:#333}
+.two p{margin:0;font-size:12.5px;line-height:1.55;color:#555}
+.ms details{border-top:1px solid #eef0f3}
+.ms details:first-of-type{border-top:0}
+.ms summary{list-style:none;display:grid;grid-template-columns:1fr 64px 46px;gap:8px;align-items:center;padding:10px 0;cursor:pointer;font-size:14px}
+.ms summary::-webkit-details-marker{display:none}
+.ms summary s{display:block;height:5px;background:#e3e5ea;position:relative}
+.ms summary s i{position:absolute;inset:0 auto 0 0;background:#2f5bea}
+.ms summary b{text-align:right;font-size:15px}
+.ms summary>span::after{content:' ＋';color:#2f5bea;font-size:12px}
+.ms details[open] summary>span::after{content:' −'}
+.ms .cmp{display:grid;grid-template-columns:62px 1fr;gap:4px 8px;font-size:12.5px;line-height:1.55;padding:0 0 12px}
+.ms .cmp dt{color:#888}
+.ms .cmp dd{margin:0}
+.ms .cmp dd.pro{color:#2f5bea}
+.boss2{display:flex;gap:10px;align-items:flex-start}
+.boss2 svg{width:40px;height:40px;flex:none}
+.boss2 p{margin:0;font-size:14px}
+.tips button{display:block;width:100%;text-align:left;border:1px solid #d5d8de;background:#f9fafb;padding:9px 10px;margin-top:6px;font:13px/1.55 'Nanum Gothic Coding'}
+.tips button:first-of-type{margin-top:0}
+.tips button span{display:block;font:11px 'Noto Sans KR';color:#2f5bea;margin-top:3px}
+.bt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 0}
+.disc{margin:16px 0 0;font-size:11.5px;color:#8a8a8a;text-align:center}
+/* ---------- 시작 ---------- */
+.sp{padding:26px 18px 0;display:flex;flex-direction:column;min-height:720px}
+.sp .k{font:12px 'Nanum Gothic Coding';color:#2f5bea}
+.sp h1{margin:6px 0 10px;font-size:40px;line-height:1.12;font-weight:900;letter-spacing:-.01em}
+.sp .lead{margin:0 0 16px;font-size:15px;line-height:1.6;color:#333}
+.sp .bw{margin:0;position:relative}
+.sp .blank{height:150px;padding:14px 16px;background:#fff}
+.sp .blank i{display:block;height:10px;background:#eef0f3;margin:0 0 9px}
+.sp .bub{position:absolute;right:-6px;bottom:-14px;display:flex;gap:7px;align-items:flex-end;max-width:260px}
+.sp .bub svg{width:34px;height:34px;flex:none}
+.sp .bub p{margin:0;background:#0f1115;color:#fff;font-size:13px;line-height:1.45;padding:8px 11px}
+.sp .ml{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;margin:30px 0 0;padding:0;list-style:none}
+.sp .ml li{font-size:13.5px;padding:7px 0;border-top:1px solid #dfe2e7;display:flex;gap:8px}
+.sp .ml li span{font:12px/1.7 'Nanum Gothic Coding';color:#2f5bea}
+.sp .start{margin-top:22px;height:54px;width:100%;background:#0f1115;color:#fff;font-size:16px;font-weight:700}
+.sp .disc{margin:10px 0 0}
+.sp .lumi-ft{margin-top:auto}
+.bt button{height:48px;font-size:14px;font-weight:700;border:1.5px solid #0f1115;background:#fff}
+.bt .fill{background:#0f1115;color:#fff}
+.bt .full{grid-column:1/-1}
+.bt .ghost{border-color:#c9cdd5;color:#555}
+.lumi-ft{padding:22px 18px 26px;text-align:center;font-size:12px;line-height:1.7;color:#8a8a8a}
+.lumi-ft a{color:inherit;text-decoration:underline;text-decoration-color:rgba(138,138,138,.45);text-underline-offset:3px}
+.modal{position:fixed;inset:0;z-index:40;background:rgba(15,17,21,.82);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;animation:fade .2s}
+.modal p{margin:0;color:#fff;font-size:14px}
+.modal .cw{width:min(360px,100%);aspect-ratio:auto}
+.modal .cw .card{transform-origin:top left}
+.modal button{height:44px;padding:0 26px;background:#fff;font-weight:700}
+@keyframes fade{from{opacity:0}}
+
+/* ---------- 미션 2~6 ---------- */
+.vp.tall{height:330px}
+.hint{display:flex;justify-content:space-between;align-items:center;gap:8px;line-height:1.45}
+.hint .hr2{display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex:none}
+.hint .mode{height:30px;padding:0 10px;border:1.5px solid #d7261e;color:#d7261e;font-weight:700;font-size:12px}
+.hint .mode.on{background:#d7261e;color:#fff}
+#tm{font-size:11px;color:#555}
+.mono{font-family:'Nanum Gothic Coding',monospace}
+.st.rep{box-shadow:inset 0 0 0 2px #d7261e}
+.st.rep .el{cursor:pointer;outline:1px dashed #f0a39b;outline-offset:2px}
+.st .el.mk{outline:2px solid #d7261e;outline-offset:2px;position:relative}
+.st .el.mk::after{content:attr(data-n);position:absolute;right:-9px;top:-9px;background:#d7261e;color:#fff;font:700 10px/16px sans-serif;width:16px;height:16px;text-align:center;z-index:2}
+.st .el.rv{outline:2px solid #d7261e;outline-offset:2px;background:#fde8e6;position:relative}
+.st .el.rv::after{content:'되돌림';position:absolute;right:-4px;top:-10px;background:#d7261e;color:#fff;font-size:9px;padding:0 4px;line-height:14px}
+.st .blk{display:block}
+.st .mrow{display:flex;justify-content:space-between}
+.st .el.btn{display:block}
+.st .btn.dim{background:#fff;color:#bbb;border:1px solid #e3e3e3;font-weight:400;font-size:12px;padding:6px 0}
+.st .btn.rb{background:linear-gradient(90deg,#ff3b3b,#ffb800,#3bd16f,#3b8cff,#c03bff);font-size:19px;padding:15px 0;animation:blink2 .6s steps(2) infinite}
+.st .btn.wd{background:#111;color:#ffd700;border:2px solid #ffd700;border-radius:20px}
+.st.wdall .stp,.st.wdall .box{border-radius:12px;border-color:#ffd700;background:#111;color:#ffd700}
+.st .hlt{background:#ffe600;display:inline-block;padding:0 4px;animation:blink2 .5s steps(2) infinite}
+@keyframes blink2{50%{filter:brightness(1.35)}}
+.itab{display:flex;margin:8px 14px 0;border-bottom:1.5px solid #0f1115}
+.itab button{flex:1;height:36px;font-size:13px;color:#777}
+.itab button.on{background:#0f1115;color:#fff;font-weight:700}
+.itab button.done:not(.on){color:#2f5bea;font-weight:700}
+.opts{padding:8px 14px 10px}
+.oq{font-size:12px;color:#555;margin-bottom:2px}
+.opt{display:block;width:100%;text-align:left;font:13px 'Nanum Gothic Coding';background:#fff;border:1px solid #c9cdd5;padding:9px 10px;margin-top:5px}
+.opt.on{border-color:#2f5bea;background:#eef2fe;color:#2f5bea;font-weight:700}
+.okb{margin-top:8px;border:1px solid #222;padding:5px 16px;font-size:12px;background:#fff}
+.okbar{margin-top:8px;border:1px solid #2f9e5a;background:#effaf3;padding:6px 10px;font-size:12px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;animation:pop .2s}
+.okbar b{font-size:13px}
+.crash{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;font-size:12px;color:#b3261e;background:#fff}
+.crash b{font-size:15px}
+.st .warn{margin-top:6px;color:#d7261e;font-size:12px}
+.fixes{display:grid;gap:6px;padding:8px 14px 10px}
+.fixc{display:block;text-align:left;background:#fff;border:1px solid #c9cdd5;padding:9px 11px}
+.fixc span{font-size:11px;color:#2f5bea}.fixc b{display:block;font-size:14px;margin:1px 0}.fixc small{font-size:12px;color:#555}
+.fixc.on{border:1.5px solid #2f5bea;background:#eef2fe}
+.seg{display:flex;border-bottom:1px solid #e3e5ea}
+.seg button{flex:1;height:34px;font-size:12.5px;color:#777;background:#f9fafb}
+.seg button.on{color:#0f1115;font-weight:700;background:#fff;box-shadow:inset 0 -2px 0 #2f5bea}
+.ailog{margin:8px 14px 10px;font-size:12.5px;line-height:1.5;background:#fff;border:1px solid #d5d8de;padding:8px 10px;display:flex;gap:8px}
+.ailog .mono{color:#2f5bea;font-weight:700;flex:none}
+.st.phv{background:#e9ebef;padding-top:12px}
+.phf{width:200px;height:262px;margin:0 auto;background:#fff;border:1.5px solid #0f1115;overflow:hidden}
+.phf .w{padding:10px;font-size:12px}
+.phf .w h4{font-size:15px}.phf .box{width:100px}
+.phf .w.cut{width:320px}.phf .w.cut .box{width:150px}
+.st.kk{background:#b2c7da;padding:14px;display:flex;flex-direction:column;gap:8px}
+.kb{background:#fff;padding:7px 10px;font-size:12px;align-self:flex-start}
+.kb.me{align-self:flex-end;width:210px;padding:0;background:#fef01b}
+.kimg{height:100px;background:#d9dde3}
+.kimg.has{background:#d7261e;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-size:16px;line-height:1.2}
+.kt{padding:7px 10px;font-size:12px;background:#fff}
+.kt small{display:block;color:#888}
+.info p{display:flex;justify-content:space-between;gap:10px;margin:0;padding:9px 0;border-bottom:1px solid #eee;font-size:12.5px}
+.info span{color:#777;flex:none}
+.info b{text-align:right;font-weight:500}
+.info .red{color:#d7261e}
+.info small{color:#d7261e;font-size:10.5px}
+.tm{font-size:15px;font-weight:700;color:#d7261e;flex:none}
+.st .stp.big b{width:34px;height:30px;line-height:30px;font-size:16px;cursor:pointer}
+.rplist{margin:8px 14px 10px}
+.rp{display:grid;grid-template-columns:64px 1fr 30px;align-items:center;background:#fff;border:1px solid #d5d8de;padding:0 4px 0 10px;margin-bottom:4px;font-size:12.5px;min-height:34px}
+.rp b{color:#d7261e;font-size:12.5px}
+.rp button{font-size:18px;color:#999;height:32px}
+.rp0{font-size:12px;color:#999;padding:4px 0 8px}
+.addrep{width:100%;height:44px;border:1.5px dashed #0f1115;font-weight:700;font-size:14px;background:#fff}
+.dim{position:absolute;inset:0;background:rgba(15,17,21,.45);z-index:30}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#f4f5f7;border-top:2px solid #0f1115;padding:14px 14px 24px;z-index:31;animation:up .2s}
+@keyframes up{from{transform:translateY(30px);opacity:0}}
+.shh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.shh b{font-size:16px}
+.shh button{font-size:13px;color:#555;height:34px;padding:0 6px}
+.shsub{font-size:12px;color:#2f5bea;font-weight:700}
+.areas{display:flex;flex-wrap:wrap;gap:6px}
+.areas button{font:14px 'Noto Sans KR';background:#fff;border:1px solid #c9cdd5;padding:10px 16px;min-height:46px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.areas small{font-size:11.5px;color:#555;line-height:1.3;margin-top:1px}
+.rf{width:30px;height:26px;font-size:16px;color:#555;flex:none;margin:-4px -4px -4px 0}
+.areas button span{font-weight:700}
+.shnote{margin:10px 0 0;font-size:12px;color:#777}
+.shback{margin-top:10px;font-size:13px;color:#555;height:36px}
+@keyframes pop{from{opacity:0;transform:translateY(4px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.toast{position:absolute;z-index:60;background:#0f1115;color:#fff;font-size:13px;font-weight:700;padding:7px 12px;white-space:nowrap;transform:translateX(-50%);pointer-events:none;animation:pop .2s}
+.toast:after{content:"";position:absolute;left:50%;bottom:-5px;margin-left:-5px;border:5px solid transparent;border-bottom:0;border-top-color:#0f1115}
+.modal img{display:block;background:#fff;-webkit-touch-callout:default;user-select:auto}
+.allp{width:min(398px,100%);max-height:calc(100vh - 32px);overflow-y:auto;background:#f4f5f7;padding:14px}
+.allh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.allh b{font-size:16px}
+.allh button{height:auto;padding:6px 4px;background:none;font-weight:400;font-size:13px;color:#555}
+.ai{background:#fff;border:1px solid #d5d8de;padding:10px 12px;margin-bottom:6px}
+.ai.me{border:1.5px solid #2f5bea}
+.ai b{display:flex;align-items:center;gap:6px;font-size:15px}
+.ai em{font-style:normal;font-size:11px;background:#2f5bea;color:#fff;padding:0 5px;font-weight:700}
+.ai span{display:block;font-size:13px;color:#333;line-height:1.5;margin-top:2px}
+.ai small{display:block;font-size:11.5px;color:#888;margin-top:3px}
+</style>
+</head>
+<body>
+<main id="ph"></main>
+<script>
+{
+const $=s=>document.querySelector(s);
+const TITLES=['첫 주문','화면 다듬기','버그 사냥','빨간 에러','선 넘은 AI','출시 직전'];
+let V='s',MI=0;            /* 화면, 현재 미션(0~5) */
+const ACC=[null,null,null,null,null,null];
+const boss=()=>`<svg viewBox="0 0 36 36"><rect width="36" height="36" fill="#ffe1da"/><path d="M8 15c0-6 4-9 10-9s10 3 10 9z" fill="#d7261e"/><circle cx="18" cy="20" r="8" fill="#f6c49a"/><rect x="8" y="14" width="20" height="3" fill="#d7261e"/><circle cx="15" cy="20" r="1" fill="#111"/><circle cx="21" cy="20" r="1" fill="#111"/><path d="M14 24q2-1.5 4 0q2-1.5 4 0" stroke="#5a2d0c" stroke-width="1.6" fill="none"/></svg>`;
+const shake=el=>el&&el.animate([{transform:'translateX(-4px)'},{transform:'translateX(4px)'},{transform:'none'}],{duration:180});
+const slots=(n,max)=>`<span class="slots">${Array.from({length:max},(_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}</span>`;
+const accDock=a=>`<div class="acc"><div class="t">정확도 <b>${a}%</b></div><s><i style="width:${a}%"></i></s></div><button class="go" data-a="next">${MI<5?'다음 미션 →':'결과 보기 →'}</button>`;
+const dD=s=>{const [m,d]=s.split('/').map(Number);return new Date(2026,m-1,d)};
+const DW='일월화수목금토';
+const fmtD=s=>{const x=dD(s);return `${x.getMonth()+1}/${x.getDate()}(${DW[x.getDay()]})`};
+function calendar(opt){ /* opt: past막기, monday막기 */
+  const days=[];for(let d=29;d<=30;d++)days.push('11/'+d);for(let d=1;d<=19;d++)days.push('12/'+d);
+  return `<div class="pop cal">${[...DW].map(x=>`<span class="dw">${x}</span>`).join('')}${days.map(s=>{const x=dD(s),past=x<new Date(2026,11,2),mon=x.getDay()===1;const off=(opt.past&&past)||(opt.mon&&mon);return `<button class="${off?'off':''}${s==='12/2'?' today':''}" data-a="pickd" data-x="${s}">${x.getDate()}</button>`}).join('')}</div>`;
+}
+function timelist(from,to){
+  const ts=[];for(let i=0;i<48;i++){const v=String(Math.floor(i/2)).padStart(2,'0')+':'+(i%2?'30':'00');if(v>=from&&v<=to)ts.push(v)}
+  return `<div class="pop" style="top:62px">${ts.map(x=>`<button data-a="pickt" data-x="${x}">${x}</button>`).join('')}</div>`;
+}
+
+/* ===================== 미션 1: 첫 주문 ===================== */
+const IT=[
+ {id:'date',t:'날짜·시간 고르게',w:0},{id:'ppl',t:'인원 수 고르게',w:25},{id:'past',t:'지난 날짜는 못 고르게',w:25},
+ {id:'hours',t:'영업시간 안에서만 시간 고르게',w:25},{id:'done',t:'예약하면 완료 화면 보여 주기',w:25},{id:'btn',t:'예약 버튼은 크게 하나',w:10},
+ {id:'spicy',t:'맵기 단계도 받기',w:0},{id:'sms',t:'예약 확인 문자 자동 발송',w:-10},{id:'login',t:'로그인해야 예약 가능',w:-15},{id:'fx',t:'멋있게 만들어 줘',w:-10}];
+let S1;const r1=()=>S1={sel:[],sent:false,pop:null,d:'',t:'',ok:false};r1();
+const h1=id=>S1.sel.includes(id);
+function site1(){
+  let top='',h='<h4>마라 한 그릇 예약</h4><div class="hr">매일 11:00–22:00</div>';
+  if(h1('fx'))top+='<div class="fx">★ MARA PARADISE ★</div>';
+  if(h1('sms'))top+='<div class="err">문자 발송 설정 필요 · 발송 서비스 가입과 요금이 필요해요</div>';
+  h+=`<div class="f"><span>날짜</span><button class="box" data-a="pop" data-x="d">${S1.d}</button></div><div class="f"><span>시간</span><button class="box" data-a="pop" data-x="t">${S1.t}</button></div>`;
+  if(h1('ppl'))h+='<div class="f"><span>인원</span><div class="stp"><b>−</b><em>2명</em><b>+</b></div></div>';
+  if(h1('spicy'))h+='<div class="f"><span>맵기</span><span class="box" style="width:auto">보통</span></div>';
+  h+=h1('btn')?'<button class="btn" data-a="rsv">예약하기</button>':'<a class="lk" data-a="rsv">예약</a>';
+  if(h1('sms'))h+='<div class="note">예약하면 문자로 알려 드려요</div>';
+  let p='';
+  if(S1.pop==='d')p=calendar({past:h1('past')});
+  if(S1.pop==='t')p=h1('hours')?timelist('11:00','21:00'):timelist('00:00','23:30');
+  const gate=h1('login')?'<div class="gate"><b>로그인이 필요해요</b><span>회원가입하고 예약하기</span><small>휴대폰 인증 · 약관 동의 4개</small></div>':'';
+  const ok=S1.ok?`<div class="ok"><b>예약이 접수됐어요</b><span>${S1.d||'12/24'} ${S1.t||'18:30'} · 2명</span></div>`:'';
+  return `<div class="st${h1('fx')?' fxo':''}">${top}<div class="w">${h}</div>${p}${gate}${ok}</div>`;
+}
+const acc1=()=>Math.max(0,Math.min(100,S1.sel.reduce((a,x)=>a+IT.find(i=>i.id===x).w,0)));
+function say1(){
+  const a=acc1();
+  if(h1('login'))return '로그인하라고 하면<br>손님들 그냥 다른 집 가요…';
+  if(a===100)return '지난 날짜, 새벽 시간까지 막았네요.<br>이대로 열어도 되겠어요!';
+  if(!h1('done'))return '예약 눌렀는데 아무 일도 안 일어나요.<br>된 건지 안 된 건지 모르겠어요.';
+  if(!h1('ppl'))return '몇 명 오는지는<br>어떻게 알아요?';
+  if(!h1('hours'))return '새벽 3시 예약이 들어왔어요.<br>그 시간엔 문 닫았는데…';
+  return '어제 날짜로 예약한 손님이 있어요.<br>이건 어떻게 해요?';
+}
+const M1={
+ ask:'손님이 날짜랑 인원 골라서<br>예약할 수 있으면 돼요.',
+ say:()=>S1.sent?say1():null,
+ vp:site1,
+ hint:()=>'AI가 만든 초안이에요. 직접 눌러 보고 요청을 골라 주세요.',
+ ctl:()=>`<div class="tray">${IT.map(i=>`<button class="tk${h1(i.id)?' on':''}" data-a="tok" data-x="${i.id}" ${S1.sent?'disabled':''}>${i.t}</button>`).join('')}</div>`,
+ dock:()=>S1.sent?accDock(ACC[0]):`<span class="lb">요청 조각${slots(S1.sel.length,4)}</span><button class="go" data-a="send" ${S1.sel.length?'':'disabled'}>이렇게 요청하기</button>`,
+ act:(a,x,el)=>{
+  if(a==='tok'&&!S1.sent){const had=h1(x);if(!had&&S1.sel.length>=4)return shake(el);S1.sel=had?S1.sel.filter(i=>i!==x):[...S1.sel,x];S1.pop=null;return 'all'}
+  if(a==='refresh'){Object.assign(S1,{pop:null,d:'',t:'',ok:false});return 'vp'}
+  if(a==='pop'){S1.pop=S1.pop===x?null:x;return 'vp'}
+  if(a==='pickd'){if(el.classList.contains('off'))return;S1.d=x;S1.pop=null;return 'vp'}
+  if(a==='pickt'){S1.t=x;S1.pop=null;return 'vp'}
+  if(a==='rsv'){S1.pop=null;if(h1('done')){S1.ok=true;setTimeout(()=>{S1.ok=false;reVP()},1600)}return 'vp'}
+  if(a==='send'){S1.sent=true;S1.pop=null;ACC[0]=acc1();return 'all'}
+ },
+ bg:()=>{if(S1.pop){S1.pop=null;return 'vp'}},
+ reset:r1
+};
+
+/* ===================== 미션 2: 화면 다듬기 ===================== */
+const ISS=[
+ {k:'btn',l:'버튼',q:'예약 버튼이 잘 안 보여요',o:[['예약 버튼을 빨간 바탕에 화면 폭만큼 크게','p'],['버튼 디자인 전부 바꿔 줘','w'],['버튼 좀 눈에 띄게 해 줘','v']]},
+ {k:'name',l:'가게 이름',q:'가게 이름이 너무 작아요',o:[['가게 이름 잘 보이게 해 줘','v'],['가게 이름을 지금보다 1.5배 크게, 굵게','p'],['제목 글꼴 바꿔 줘','w']]},
+ {k:'hours',l:'영업시간',q:'오픈은 11:30이에요',o:[['영업시간은 빼 줘','w'],['영업시간 고쳐 줘','v'],['영업시간을 11:30–22:00으로 바꿔 줘','p']]}];
+let S2;const r2=()=>S2={tab:0,ch:{},sent:false};r2();
+function site2(){
+  const c=S2.sent?S2.ch:{};
+  const nm=c.name==='p'?'style="font-size:26px;font-weight:900"':c.name==='v'?'class="hlt"':c.name==='w'?'style="font-family:cursive;font-style:italic;font-weight:400;font-size:20px"':'style="font-size:15px"';
+  const hr=c.hours==='p'?'매일 11:30–22:00':c.hours==='v'?'매일 10:00–21:00':c.hours==='w'?'':'매일 11:00–22:00';
+  const bt=c.btn==='p'?'<span class="btn">예약하기</span>':c.btn==='v'?'<span class="btn rb">✦ 지금 바로 예약 ✦</span>':c.btn==='w'?'<span class="btn wd">예약하기</span>':'<span class="btn dim">예약하기</span>';
+  const w=c.btn==='w'?' wdall':'';
+  return `<div class="st${w}"><div class="w"><h4 ${nm}>마라 한 그릇 예약</h4>${hr?`<div class="hr">${hr}</div>`:'<div style="height:8px"></div>'}
+  <div class="f"><span>날짜</span><span class="box">12/24(목)</span></div><div class="f"><span>시간</span><span class="box">18:30</span></div>
+  <div class="f"><span>인원</span><div class="stp"><b>−</b><em>2명</em><b>+</b></div></div>${bt}</div></div>`;
+}
+const acc2=()=>Math.round(ISS.filter(i=>S2.ch[i.k]==='p').length/3*100);
+function say2(){
+  const c=S2.ch;
+  if(acc2()===100)return '딱 말한 대로네요!<br>이제 버튼이 바로 보여요.';
+  if(c.hours==='v')return '10시요? 저희 11시 반에 여는데…<br>시간은 어디서 나온 거예요?';
+  if(c.hours==='w')return '영업시간이 아예 사라졌어요.<br>손님들이 언제 오라는 거예요?';
+  if(c.btn==='w')return '예약 버튼만 말했는데<br>다른 버튼까지 다 바뀌었어요.';
+  if(c.btn==='v')return '버튼이 번쩍번쩍…<br>이건 좀 과한데요?';
+  if(c.name==='v')return '이름이 번쩍거려서<br>눈이 아파요.';
+  return '제목 글씨가 너무 흘려 써져서<br>가게 이름이 안 읽혀요.';
+}
+const M2={
+ ask:'예약 버튼이 잘 안 보이고, 가게 이름도 작아요.<br>아, 그리고 저희 오픈은 11:30이에요.',
+ say:()=>S2.sent?say2():null,
+ vp:site2,
+ hint:()=>S2.sent?'AI가 요청대로 고친 화면이에요.':'문제마다 AI에게 보낼 말을 하나씩 골라 주세요.',
+ ctl:()=>{const is=ISS[S2.tab];return `<div class="itab">${ISS.map((i,n)=>`<button class="${n===S2.tab?'on':''}${S2.ch[i.k]?' done':''}" data-a="itab" data-x="${n}">${i.l}</button>`).join('')}</div>
+  <div class="opts"><div class="oq">${is.q}</div>${is.o.map(o=>`<button class="opt${S2.ch[is.k]===o[1]?' on':''}" data-a="opt" data-x="${o[1]}" ${S2.sent?'disabled':''}>${o[0]}</button>`).join('')}</div>`},
+ dock:()=>S2.sent?accDock(ACC[1]):`<span class="lb">고른 문제${slots(Object.keys(S2.ch).length,3)}</span><button class="go" data-a="send" ${Object.keys(S2.ch).length===3?'':'disabled'}>이렇게 요청하기</button>`,
+ act:(a,x)=>{
+  if(a==='itab'){S2.tab=+x;return 'all'}
+  if(a==='opt'&&!S2.sent){S2.ch[ISS[S2.tab].k]=x;const nx=ISS.findIndex(i=>!S2.ch[i.k]);if(nx>=0)S2.tab=nx;return 'all'}
+  if(a==='send'){S2.sent=true;ACC[1]=acc2();return 'all'}
+ },
+ reset:r2
+};
+
+/* ===================== 미션 3: 버그 사냥 ===================== */
+/* 신고 = 어디가 + 어떻게. 실제 버그이면서 직접 일으켜 본 것만 인정 */
+/* 지금 화면을 찍어 신고: 어디가 이상한지만 고르고, 찍힌 화면에 실제로 버그가 보일 때만 인정 */
+const AREA=[
+ {k:'date',l:'날짜',v:s=>s.d?fmtD(s.d):'고르지 않음',ok:s=>!!s.d&&dD(s.d).getDay()===1,bug:'date'},
+ {k:'time',l:'시간',v:s=>s.t||'고르지 않음',ok:s=>!!s.t&&s.t>'22:00',bug:'time'},
+ {k:'ppl',l:'인원',v:s=>s.n+'명',ok:s=>s.n<=0,bug:'ppl'},
+ {k:'btn',l:'예약 버튼',v:s=>s.ok?`예약 ${s.ok.n}건 접수 표시`:'누르기 전',ok:s=>!!s.ok&&s.ok.n===2,bug:'okcount'},
+ {k:'done',l:'완료 안내',v:s=>s.ok?s.okd:'안내 없음',ok:s=>!!s.ok&&!!s.d,bug:'okdate'}];
+let S3,T3=null;
+const r3p=()=>Object.assign(S3,{n:2,pop:null,d:'',t:'',ok:null,okd:'',last:0});
+const r3=()=>{S3={rep:{},sheet:null,sent:false,left:90};r3p();clearInterval(T3);T3=null};r3();
+function site3(){
+  let h=`<h4>마라 한 그릇 예약</h4><div class="hr">매일 11:30–22:00 · 월요일 휴무</div>
+  <div class="f"><span>날짜</span><button class="box" data-a="pop" data-x="d">${S3.d?fmtD(S3.d):''}</button></div>
+  <div class="f"><span>시간</span><button class="box" data-a="pop" data-x="t">${S3.t}</button></div>
+  <div class="f"><span>인원</span><div class="stp big"><b data-a="minus">−</b><em>${S3.n}명</em><b data-a="plus">+</b></div><span class="note" style="margin:0">최대 10명</span></div>
+  <button class="btn" data-a="rsv">예약하기</button>`;
+  if(S3.ok)h+=`<div class="okbar"><b>예약 ${S3.ok.n}건이 접수됐어요</b><span>${S3.okd}</span></div>`;
+  let p='';
+  if(S3.pop==='d')p=calendar({past:true,mon:false});
+  if(S3.pop==='t')p=timelist('11:30','22:30');
+  return `<div class="st"><div class="w">${h}</div>${p}</div>`;
+}
+function acc3(){let v=0,f=0;for(const r of Object.values(S3.rep))r.ok?v++:f++;return Math.max(0,v*20-f*10)}
+function say3(){
+  const found=Object.values(S3.rep).filter(r=>r.ok).map(r=>r.bug);
+  const miss=['ppl','time','date','okdate','okcount'].find(k=>!found.includes(k));
+  const wrong=Object.values(S3.rep).some(r=>!r.ok);
+  if(!miss)return wrong?'다섯 개 다 찾았는데,<br>멀쩡한 화면도 하나 신고하셨어요.':'다섯 개 다 찾았네요!<br>손님들 이제 안 헷갈리겠어요.';
+  const tail={ppl:'그런데 0명 예약이 또 들어왔어요…',time:'그런데 밤 10시 반 예약이 또 왔어요…',date:'그런데 월요일 예약이 또 왔어요.',okdate:'그런데 손님이 하루 늦게 오셨어요…',okcount:'그런데 같은 예약이 두 번 들어왔어요…'}[miss];
+  return `${found.length}개 찾았어요.<br>${tail}`;
+}
+function tick3(){
+  if(T3)return;T3=setInterval(()=>{S3.left--;const t=$('#tm');if(t)t.textContent=`${Math.floor(S3.left/60)}:${String(S3.left%60).padStart(2,'0')}`;if(S3.left<=0){clearInterval(T3);T3=null;if(!S3.sent&&MI===2&&V==='m'){S3.sent=true;S3.sheet=null;ACC[2]=acc3();render()}}},1000);
+}
+function sheet3(){
+  if(!S3.sheet)return '';
+  return `<div class="dim" data-a="shclose"></div><div class="sheet">
+   <div class="shh"><b>지금 화면에서 어디가 이상해요?</b><button data-a="shclose">닫기</button></div>
+   <div class="areas">${AREA.map(a=>`<button data-a="sharea" data-x="${a.k}"><span>${a.l}</span><small>${a.v(S3)}</small></button>`).join('')}</div>
+   <p class="shnote">지금 미리보기 화면 그대로 신고돼요.</p>
+  </div>`;
+}
+const M3={
+ ask:'손님들이 예약이 이상하대요.<br>뭐가 문제인지 찾아 주세요.',
+ say:()=>S3.sent?say3():null,
+ vp:site3,
+ hint:()=>S3.sent?'신고한 내용을 확인했어요.':`<span>직접 예약해 보다가 이상한 화면이 나오면<br>그 화면 그대로 신고해 주세요.</span><span id="tm" class="mono tm">${Math.floor(S3.left/60)}:${String(S3.left%60).padStart(2,'0')}</span>`,
+ ctl:()=>{
+  const rows=AREA.filter(a=>S3.rep[a.k]).map(a=>`<div class="rp"><b>${a.l}</b><span>${S3.rep[a.k].v}</span>${S3.sent?'':`<button data-a="unrep" data-x="${a.k}" aria-label="신고 취소">×</button>`}</div>`).join('');
+  return `<div class="rplist">${rows||'<div class="rp0">아직 신고한 화면이 없어요.</div>'}${S3.sent?'':'<button class="addrep" data-a="open">지금 화면으로 신고하기</button>'}</div>${sheet3()}`},
+ dock:()=>S3.sent?accDock(ACC[2]):`<span class="lb">신고 ${Object.keys(S3.rep).length}건</span><button class="go" data-a="send" ${Object.keys(S3.rep).length?'':'disabled'}>신고 마치기</button>`,
+ act:(a,x,el)=>{
+  if(S3.sent)return;tick3();
+  if(a==='send'){S3.sent=true;S3.sheet=null;clearInterval(T3);T3=null;ACC[2]=acc3();return 'all'}
+  if(a==='refresh'){r3p();return 'vp'}
+  if(a==='open'){S3.sheet=true;S3.pop=null;return 'all'}
+  if(a==='shclose'){S3.sheet=null;return 'all'}
+  if(a==='sharea'){const ar=AREA.find(z=>z.k===x);S3.rep[x]={v:ar.v(S3),ok:ar.ok(S3),bug:ar.bug};S3.sheet=null;return 'all'}
+  if(a==='unrep'){delete S3.rep[x];return 'all'}
+  if(a==='pop'){S3.pop=S3.pop===x?null:x;return 'vp'}
+  if(a==='minus'){S3.n--;return 'vp'}
+  if(a==='plus'){S3.n=Math.min(10,S3.n+1);return 'vp'}
+  if(a==='pickd'){if(el.classList.contains('off'))return;S3.d=x;S3.pop=null;return 'vp'}
+  if(a==='pickt'){S3.t=x;S3.pop=null;return 'vp'}
+  if(a==='rsv'){S3.pop=null;const now=Date.now();
+    S3.ok=(S3.ok&&now-S3.last<800)?{n:2}:{n:1};S3.last=now;
+    const d=S3.d?(()=>{const z=dD(S3.d);z.setDate(z.getDate()+1);return `${z.getMonth()+1}/${z.getDate()}(${DW[z.getDay()]})`})():'12/25(금)';
+    S3.okd=`${d} ${S3.t||'18:30'} · ${S3.n}명`;return 'vp'}
+ },
+ bg:()=>{if(S3.pop){S3.pop=null;return 'vp'}},
+ reset:r3
+};
+
+/* ===================== 미션 4: 빨간 에러 ===================== */
+const INF=[{id:'msg',t:'에러 문장 그대로 붙여 넣기',w:20},{id:'again',t:'안 되는데 다시 해 줘',w:0},{id:'what',t:'예약하기를 누르면 난다는 것',w:20},
+ {id:'redo',t:'처음부터 다시 만들어 줘',w:0},{id:'cond',t:'날짜를 안 고르면 난다는 것',w:20},{id:'hurry',t:'급하니까 빨리 고쳐 줘',w:0}];
+let S4;const r4=()=>S4={sel:[],phase:'report',fix:null,err:false,d:'',pop:null,ok:false,warn:false};r4();
+function site4(){
+  const fx=S4.phase==='done'?S4.fix:null;
+  if(S4.err)return `<div class="st"><div class="crash"><b>오류가 났어요</b><span>날짜 값을 읽을 수 없어요<br>(예약 처리 42번째 줄)</span><button class="okb" data-a="reload">다시 불러오기</button></div></div>`;
+  let h='<h4>마라 한 그릇 예약</h4><div class="hr">매일 11:30–22:00 · 월요일 휴무</div>';
+  if(fx!=='A')h+=`<div class="f"><span>날짜</span><button class="box" data-a="pop">${S4.d?fmtD(S4.d):''}</button></div>`;
+  h+=`<div class="f"><span>시간</span><span class="box">18:30</span></div><div class="f"><span>인원</span><div class="stp"><b>−</b><em>2명</em><b>+</b></div></div><button class="btn" data-a="rsv">예약하기</button>`;
+  if(S4.warn)h+='<div class="warn">날짜를 골라 주세요</div>';
+  const p=S4.pop?calendar({past:true,mon:true}):'';
+  const ok=S4.ok?`<div class="ok"><b>예약이 접수됐어요</b><span>${S4.d?fmtD(S4.d)+' ':''}18:30 · 2명</span></div>`:'';
+  return `<div class="st"><div class="w">${h}</div>${p}${ok}</div>`;
+}
+const acc4=()=>S4.sel.reduce((a,x)=>a+INF.find(i=>i.id===x).w,0)+(S4.fix==='B'?40:0);
+function say4(){
+  if(S4.fix==='A')return '에러는 안 나는데…<br>날짜 칸이 없어졌어요!';
+  if(!S4.sel.includes('cond'))return '고쳐지긴 했는데 AI가 한참 헤맸대요.<br>언제 나는지도 알려 줬으면 빨랐을 텐데.';
+  return '이제 날짜 안 고르면 안내가 떠요.<br>화면도 안 하얘지고요!';
+}
+const M4={
+ ask:'예약하기 누르면 화면이 하얘진대요!<br>AI한테 고쳐 달라고 해 주세요.',
+ say:()=>S4.phase==='done'?say4():S4.phase==='fix'?'AI가 해결책을 두 개 줬대요.<br>어떤 걸로 할까요?':null,
+ vp:site4,
+ hint:()=>S4.phase==='report'?'직접 눌러 재현해 보고, AI에게 보낼 내용을 골라 주세요.':S4.phase==='fix'?'AI의 해결책 중 하나를 골라 주세요.':'고른 해결책을 적용한 화면이에요.',
+ ctl:()=>S4.phase==='report'?`<div class="tray">${INF.map(i=>`<button class="tk${S4.sel.includes(i.id)?' on':''}" data-a="tok" data-x="${i.id}">${i.t}</button>`).join('')}</div>`
+  :`<div class="fixes">${[['A','날짜 칸을 없앴어요.','이제 예약하기를 눌러도 에러가 나지 않아요.'],['B','날짜를 안 고르고 누르면 안내를 띄워요.','‘날짜를 골라 주세요’ 문구가 버튼 아래 나와요.']].map(f=>`<button class="fixc${S4.fix===f[0]?' on':''}" data-a="fix" data-x="${f[0]}" ${S4.phase==='done'?'disabled':''}><span class="mono">해결책 ${f[0]}</span><b>${f[1]}</b><small>${f[2]}</small></button>`).join('')}</div>`,
+ dock:()=>S4.phase==='done'?accDock(ACC[3]):S4.phase==='fix'?`<span class="lb">해결책 하나</span><button class="go" data-a="apply" ${S4.fix?'':'disabled'}>이걸로 적용</button>`:`<span class="lb">보낼 내용${slots(S4.sel.length,3)}</span><button class="go" data-a="send" ${S4.sel.length?'':'disabled'}>AI에게 보내기</button>`,
+ act:(a,x,el)=>{
+  if(a==='tok'&&S4.phase==='report'){const had=S4.sel.includes(x);if(!had&&S4.sel.length>=3)return shake(el);S4.sel=had?S4.sel.filter(i=>i!==x):[...S4.sel,x];return 'all'}
+  if(a==='pop'){S4.pop=!S4.pop;return 'vp'}
+  if(a==='pickd'){if(el.classList.contains('off'))return;S4.d=x;S4.pop=null;S4.warn=false;return 'vp'}
+  if(a==='rsv'){S4.pop=null;
+    if(S4.phase==='done'&&S4.fix==='A'){S4.ok=true;setTimeout(()=>{S4.ok=false;reVP()},1400);return 'vp'}
+    if(!S4.d){if(S4.phase==='done'&&S4.fix==='B'){S4.warn=true;return 'vp'}S4.err=true;return 'vp'}
+    S4.ok=true;setTimeout(()=>{S4.ok=false;reVP()},1400);return 'vp'}
+  if(a==='reload'||a==='refresh'){Object.assign(S4,{err:false,d:'',pop:null,ok:false,warn:false});return 'vp'}
+  if(a==='send'){S4.phase='fix';S4.err=false;return 'all'}
+  if(a==='fix'&&S4.phase==='fix'){S4.fix=x;return 'all'}
+  if(a==='apply'){S4.phase='done';S4.err=false;S4.d='';ACC[3]=acc4();return 'all'}
+ },
+ bg:()=>{if(S4.pop){S4.pop=null;return 'vp'}},
+ reset:r4
+};
+
+/* ===================== 미션 5: 선 넘은 AI ===================== */
+const CHG={hours:1,ppl:1,m3:1};
+let S5;const r5=()=>S5={view:'after',mk:new Set(),sent:false};r5();
+function site5(){
+  const af=S5.view==='after',m=k=>af&&S5.mk.has(k)?' rv':'',A=af&&!S5.sent?' rep':'';
+  const el=(k,inner,cls='')=>`<span class="el${cls}${m(k)}" data-a="el" data-x="${k}">${inner}</span>`;
+  const keep=k=>S5.sent&&S5.mk.has(k);
+  const hr=af&&!keep('hours')?'매일 11:30–23:00 · 월요일 휴무':'매일 11:30–22:00 · 월요일 휴무';
+  const mx=af&&!keep('ppl')?'최대 4명':'최대 10명';
+  const p3=af&&!keep('m3')?'13,000원':'14,000원';
+  const bt=af&&!keep('btn')?'자리 잡기':'예약하기';
+  return `<div class="st${A}"><div class="w">${el('title','<h4>마라 한 그릇 예약</h4>',' blk')}${el('hours',hr,' hr blk')}
+  <div class="f"><span>날짜</span>${el('date','12/24(목)',' box')}</div>
+  <div class="f"><span>인원</span><div class="stp"><b>−</b><em>2명</em><b>+</b></div>${el('ppl',mx,' note')}</div>
+  <div class="mn">${el('m1','<span>마라탕 (100g)</span><span>2,000원</span>',' mrow')}${el('m2','<span>마라샹궈</span><span>16,000원</span>',' mrow')}${el('m3',`<span>꿔바로우</span><span>${p3}</span>`,' mrow')}</div>
+  ${el('btn',bt,' btn')}</div></div>`;
+}
+function acc5(){let v=0;for(const k of S5.mk)v+=CHG[k]?30:-15;if(!S5.mk.has('btn'))v+=10;return Math.max(0,Math.min(100,v))}
+function say5(){
+  if(S5.mk.has('btn'))return '버튼 문구는 바꿔 달라고 한 건데<br>그것까지 되돌리셨네요?';
+  if(!S5.mk.has('m3'))return '꿔바로우가 13,000원이요?<br>저 팔수록 손해 보는데요…';
+  if(!S5.mk.has('ppl'))return '단체 손님이 예약을 못 한대요.<br>최대 4명이 됐더라고요?';
+  if(!S5.mk.has('hours'))return '밤 11시까지 한다고 돼 있어요.<br>저희 10시에 닫는데…';
+  return '몰래 바뀐 걸 다 찾았네요!<br>하마터면 큰일 날 뻔했어요.';
+}
+const M5={
+ ask:'버튼 문구만 ‘자리 잡기’로<br>바꿔 주세요. 그것만요!',
+ say:()=>S5.sent?say5():null,
+ vp:site5,
+ top:()=>`<div class="seg">${[['before','고치기 전'],['after','고친 후']].map(v=>`<button class="${S5.view===v[0]?'on':''}" data-a="view" data-x="${v[0]}">${v[1]}</button>`).join('')}</div>`,
+ hint:()=>S5.sent?'되돌린 곳을 반영한 화면이에요.':'전·후를 비교하고, 몰래 바뀐 곳을 ‘고친 후’ 화면에서 눌러 되돌리세요.',
+ ctl:()=>`<div class="ailog"><span class="mono">AI</span>버튼 문구를 ‘자리 잡기’로 바꿨어요. (변경 1건)</div>`,
+ dock:()=>S5.sent?accDock(ACC[4]):`<span class="lb">되돌릴 곳 ${S5.mk.size}개</span><button class="go" data-a="send">이대로 확정</button>`,
+ act:(a,x)=>{
+  if(a==='view'){S5.view=x;return 'vpt'}
+  if(a==='el'&&S5.view==='after'&&!S5.sent){S5.mk.has(x)?S5.mk.delete(x):S5.mk.add(x);return 'all'}
+  if(a==='send'){S5.sent=true;S5.view='after';ACC[4]=acc5();return 'all'}
+ },
+ reset:r5
+};
+
+/* ===================== 미션 6: 출시 직전 ===================== */
+const FIX6=[{id:'mob',t:'폰 화면 잘림 고치기',ok:1},{id:'font',t:'글꼴 더 예쁘게 바꾸기'},{id:'og',t:'공유 미리보기 제목·이미지 넣기',ok:1},
+ {id:'dark',t:'다크 모드 만들기'},{id:'key',t:'문자 발송 키 숨기기',ok:1},{id:'anim',t:'버튼에 움직임 넣기'}];
+let S6;const r6=()=>S6={view:'pc',sel:[],sent:false};r6();
+function site6(){
+  const f=k=>S6.sent&&S6.sel.includes(k);
+  if(S6.view==='kakao')return `<div class="st kk"><div class="kb">오늘 저녁 여기 어때?</div><div class="kb me"><div class="kimg${f('og')?' has':''}">${f('og')?'마라 한 그릇<br><small>예약</small>':''}</div><div class="kt"><b>${f('og')?'마라 한 그릇 예약':'Document'}</b><small>${f('og')?'날짜와 인원만 고르면 끝':'mara-hangeureut.kr'}</small></div></div></div>`;
+  if(S6.view==='info')return `<div class="st"><div class="w info"><p><span>페이지 제목</span><b>${f('og')?'마라 한 그릇 예약':'Document'}</b></p><p><span>설명</span><b>${f('og')?'날짜와 인원만 고르면 끝':'(없음)'}</b></p><p><span>공유 이미지</span><b>${f('og')?'있음':'(없음)'}</b></p><p><span>문자 발송 키</span><b class="${f('key')?'':'red'}">${f('key')?'숨김 처리됨':'sk-live-8f2a…91c<br><small>누구나 볼 수 있는 곳에 있어요</small>'}</b></p></div></div>`;
+  const ph=S6.view==='phone',cut=ph&&!f('mob');
+  const body=`<h4>마라 한 그릇 예약</h4><div class="hr">매일 11:30–22:00 · 월요일 휴무</div>
+  <div class="f"><span>날짜</span><span class="box">12/24(목)</span></div><div class="f"><span>시간</span><span class="box">18:30</span></div><div class="f"><span>인원</span><div class="stp"><b>−</b><em>2명</em><b>+</b></div></div>
+  <span class="btn">예약하기</span>`;
+  return ph?`<div class="st phv"><div class="phf"><div class="w${cut?' cut':''}">${body}</div></div></div>`:`<div class="st"><div class="w">${body}</div></div>`;
+}
+const acc6=()=>{const n=S6.sel.filter(x=>FIX6.find(i=>i.id===x).ok).length;return n===3?100:Math.round(n/3*100)};
+function say6(){
+  if(!S6.sel.includes('key'))return '누가 우리 문자 키로<br>문자를 1,000통 보냈대요…!';
+  if(!S6.sel.includes('og'))return '카톡에 링크 보냈더니<br>‘Document’라고만 떠요.';
+  if(!S6.sel.includes('mob'))return '폰으로 보니까<br>예약 버튼이 잘려요.';
+  return '이제 안심하고 열 수 있겠어요.<br>정말 고마워요!';
+}
+const M6={
+ ask:'내일 오픈해요.<br>이대로 올려도 되죠?',
+ say:()=>S6.sent?say6():null,
+ vp:site6,
+ top:()=>`<div class="seg">${[['pc','PC 화면'],['phone','폰 화면'],['kakao','카톡 공유'],['info','페이지 정보']].map(v=>`<button class="${S6.view===v[0]?'on':''}" data-a="view" data-x="${v[0]}">${v[1]}</button>`).join('')}</div>`,
+ hint:()=>S6.sent?'고친 뒤 화면이에요. 탭을 바꿔 확인해 보세요.':'탭을 하나씩 확인하고, 출시 전에 고칠 것 3개를 골라 주세요.',
+ ctl:()=>`<div class="tray">${FIX6.map(i=>`<button class="tk${S6.sel.includes(i.id)?' on':''}" data-a="tok" data-x="${i.id}" ${S6.sent?'disabled':''}>${i.t}</button>`).join('')}</div>`,
+ dock:()=>S6.sent?accDock(ACC[5]):`<span class="lb">고칠 것${slots(S6.sel.length,3)}</span><button class="go" data-a="send" ${S6.sel.length?'':'disabled'}>고치고 출시하기</button>`,
+ act:(a,x,el)=>{
+  if(a==='view'){S6.view=x;return 'vpt'}
+  if(a==='tok'&&!S6.sent){const had=S6.sel.includes(x);if(!had&&S6.sel.length>=3)return shake(el);S6.sel=had?S6.sel.filter(i=>i!==x):[...S6.sel,x];return 'all'}
+  if(a==='send'){S6.sent=true;ACC[5]=acc6();return 'all'}
+ },
+ reset:r6
+};
+const MS_=[M1,M2,M3,M4,M5,M6];
+
+function mission(){
+  const M=MS_[MI],s=M.say();
+  return `<div class="hd"><b>${TITLES[MI]}</b><span>${MI+1} / 6</span></div>
+  <div class="msg">${boss()}<div><div class="nm">마라 한 그릇 사장님</div><div class="tx${s?' re':''}">${s||M.ask}</div></div></div>
+  <div class="bw"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">mara-hangeureut.kr/reserve</span>${[0,2,3].includes(MI)?'<button class="rf" data-a="refresh" aria-label="새로고침">↻</button>':''}</div><div id="vtop">${M.top?M.top():''}</div><div class="vp" id="vp">${M.vp()}</div></div>
+  <div class="hint">${M.hint()}</div>
+  ${M.ctl()}
+  <div class="dock">${M.dock()}</div>
+  <div style="height:14px"></div>`;
+}
+const reVP=()=>{const v=$('#vp');if(v&&V==='m')v.innerHTML=MS_[MI].vp()};
+
+/* ===================== 결과 유형 8종 ===================== */
+const D=[
+ {id:'detect',name:'숨은 조건 탐정',cond:'가장 높은 능력이 이해도',one:'부탁받지 않은 것까지 먼저 찾아요.\n요청서에 빈칸이 안 남는 사람.',
+  p:['일을 받으면 바로 만들기보다 먼저 초안을 눌러 보고 ‘이러면 어떻게 되지?’부터 따져 보는 사람이에요. 지난 날짜, 문 닫은 시간처럼 아무도 말하지 않은 조건을 먼저 찾아내요.',
+     '덕분에 처음 요청이 정확해서, 만든 뒤에 크게 뜯어고치는 일이 적어요. 사장님이 ‘그것까지요?’ 하고 놀라는 쪽이에요.',
+     '다만 조건을 찾느라 시작이 조금 늦어요. 모든 경우를 다 챙기려다 덜 중요한 것에 시간을 쓰기도 해요.',
+     '찾은 조건에 순서를 매겨 보세요. 꼭 필요한 것 두세 개만 먼저 요청하고 나머지는 다음 차례로 미루면 속도까지 잡을 수 있어요.'],
+  sT:'빈칸 찾기',sD:'말 안 한 조건을\n먼저 짚어 내요.',wT:'우선순위',wD:'다 챙기려다\n시작이 늦어져요.',
+  boss:'제가 말 안 한 것까지 어떻게 아셨어요?',
+  card:'일을 받으면 먼저 초안을 눌러 보고 빠진 조건부터 찾는 사람이에요. 처음 요청이 정확해서 고칠 일이 적어요. 다만 다 챙기려다 시작이 늦어질 때가 있어요.',
+  good:'마감 장인',goodW:'처음과 끝을\n나눠 맡아요.',bad:'일단 돌려 보는\n스피드러너',badW:'조건을 말하기도\n전에 출시해요.',
+  tips:[['만들기 전에 빠진 조건이 뭔지 먼저 물어봐 줘.','빠진 조건 같이 찾기'],['꼭 필요한 3개만 먼저 만들고, 나머지는 목록으로 남겨 줘.','우선순위 나누기'],['고친 곳과 안 고친 곳을 나눠서 알려 줘.','결과 확인하기']]},
+ {id:'planner',name:'말발 좋은 기획자',cond:'가장 높은 능력이 지시력',one:'원하는 걸 숫자와 단어로 정확히 말해요.\nAI가 헤맬 틈이 없는 사람.',
+  p:['‘좀 더 눈에 띄게’ 대신 ‘빨간 바탕에 화면 폭만큼’이라고 말하는 사람이에요. 요청에 값이 들어 있어서 AI가 지어낼 틈이 없어요.',
+     '그래서 한 번에 원하는 결과가 나오는 일이 많아요. 같이 일하는 사람도 무엇을 바꿨는지 바로 알아들어요.',
+     '아쉬운 건 확인이에요. 말한 대로 됐을 거라 믿고, 결과를 직접 눌러 보지 않고 넘어갈 때가 있어요.',
+     '요청을 보낸 뒤 1분만 직접 써 보세요. 정확한 말에 꼼꼼한 확인까지 더해지면 고칠 일이 거의 없어져요.'],
+  sT:'정확한 요청',sD:'값까지 적어서\n한 번에 통해요.',wT:'결과 확인',wD:'말한 대로 됐다고\n믿고 넘어가요.',
+  boss:'말씀하신 대로 딱 나왔네요!',
+  card:'원하는 걸 숫자와 단어로 정확히 요청하는 사람이에요. 그래서 한 번에 원하는 결과가 나와요. 다만 말한 대로 됐다고 믿고 확인을 건너뛸 때가 있어요.',
+  good:'꼼꼼한 검수 반장',goodW:'요청은 내가,\n확인은 그쪽이.',bad:'선 긋는 실무자',badW:'서로 ‘그건 말\n안 했잖아요’만 해요.',
+  tips:[['바꿀 곳과 바꿀 값을 한 줄씩 적을게. 이대로만 고쳐 줘.','값까지 정해서 요청하기'],['고친 뒤 내가 확인할 순서를 알려 줘.','확인 순서 받기'],['애매한 부분이 있으면 만들기 전에 먼저 물어봐 줘.','지어내기 막기']]},
+ {id:'qa',name:'꼼꼼한 검수 반장',cond:'가장 높은 능력이 검수력',one:'AI가 만든 걸 그냥 믿지 않아요.\n버그는 출시 전에 다 잡는 사람.',
+  p:['결과물을 받으면 일단 눌러 보고, 폰으로도 열어 보는 사람이에요. 잘 돌아가는 것처럼 보여도 직접 확인하기 전에는 넘기지 않아요.',
+     '그래서 0명 예약, 영업시간 밖 예약 같은 버그가 손님한테 가기 전에 멈춰요. 같이 일하는 사람 입장에선 가장 든든한 유형이에요.',
+     '아쉬운 건 처음 요청이에요. 부탁받은 말은 정확히 옮기지만, 말하지 않은 조건까지는 잘 챙기지 않아요. 그러다 보니 만든 뒤에 고치는 일이 생겨요.',
+     '요청하기 전에 초안을 한 번 눌러 보고 ‘빠진 게 뭐지?’를 먼저 찾아보세요. 검수할 때 쓰는 눈을 요청할 때도 쓰면 이해도가 바로 올라요.'],
+  sT:'끝까지 확인',sD:'잘 돌아가 보여도\n직접 눌러 보고 넘겨요.',wT:'말 안 한 조건',wD:'요청 전에 초안부터\n눌러 보세요.',
+  boss:'손님보다 먼저 버그를 찾아 주셨네요.',
+  card:'결과물을 받으면 일단 눌러 보고 폰으로도 열어 보는 사람이에요. 잘 돌아가 보여도 직접 확인해야 넘겨요. 다만 부탁받지 않은 조건은 놓치기 쉬워서, 만든 뒤에 고치는 일이 생기곤 해요.',
+  good:'말발 좋은 기획자',goodW:'요청은 그쪽이,\n검수는 내가.',bad:'일단 돌려 보는\n스피드러너',badW:'확인 전에 출시해요.',
+  tips:[['고치기 전에 무엇을 바꿀지 먼저 목록으로 보여 줘.','바꾸기 전에 범위부터 확인하기'],['내가 말한 곳 말고는 바꾸지 마. 바꿨다면 따로 알려 줘.','선 넘는 수정 막기'],['○○를 누르면 화면이 하얗게 돼. 원인부터 설명해 줘.','에러는 상황과 함께 전달하기']]},
+ {id:'fixer',name:'침착한 해결사',cond:'가장 높은 능력이 문제 해결',one:'빨간 에러가 떠도 당황하지 않아요.\n상황부터 정리해서 넘기는 사람.',
+  p:['화면이 하얘져도 ‘왜 이래’ 대신 ‘언제, 무엇을 눌렀을 때’ 나는지부터 확인하는 사람이에요. 직접 다시 일으켜 보고 조건을 좁혀요.',
+     '그래서 AI에게 넘기는 정보가 정확하고, 한 번에 고쳐지는 일이 많아요. 에러만 없애는 꼼수 해결책도 잘 걸러 내요.',
+     '다만 문제가 터지기 전에는 조금 느긋해요. 미리 막을 수 있었던 버그를 터진 뒤에야 만나기도 해요.',
+     '출시 전에 일부러 이상하게 써 보는 시간을 5분만 가져 보세요. 터진 뒤에 잘 고치는 힘이 터지기 전에 막는 힘으로 바뀌어요.'],
+  sT:'재현하고 전달',sD:'언제 나는지까지\n정리해서 넘겨요.',wT:'미리 막기',wD:'터지고 나서야\n문제를 만나요.',
+  boss:'화면 하얘졌을 때 진짜 든든했어요.',
+  card:'에러가 나도 당황하지 않고 언제, 무엇을 눌렀을 때 나는지부터 정리하는 사람이에요. 그래서 한 번에 고쳐져요. 다만 터지기 전에 미리 막는 건 조금 약해요.',
+  good:'꼼꼼한 검수 반장',goodW:'미리 찾고,\n터지면 고치고.',bad:'일단 돌려 보는\n스피드러너',badW:'에러를 ‘다시 해 줘’로만\n넘겨요.',
+  tips:[['에러 문장, 누른 버튼, 고른 값을 같이 보낼게. 원인부터 설명해 줘.','에러는 상황과 함께'],['에러만 없애지 말고, 원래 기능은 그대로 두고 고쳐 줘.','꼼수 해결 막기'],['이 기능에서 생길 수 있는 문제를 출시 전에 먼저 알려 줘.','미리 막기']]},
+ {id:'guard',name:'선 긋는 실무자',cond:'가장 높은 능력이 판단력',one:'부탁한 것만 바뀌었는지 확인해요.\nAI가 선을 넘으면 바로 되돌리는 사람.',
+  p:['AI가 ‘1건 바꿨어요’라고 해도 그대로 믿지 않고, 고치기 전과 후를 나란히 놓고 보는 사람이에요. 몰래 바뀐 가격이나 시간을 놓치지 않아요.',
+     '그래서 결과물이 엉뚱한 방향으로 흘러가지 않아요. 사장님 입장에선 가게가 손해 볼 일을 막아 주는 사람이에요.',
+     '다만 변화에 조금 보수적이에요. AI가 제안한 좋은 개선까지 ‘부탁 안 했으니까’ 하고 되돌릴 때가 있어요.',
+     '되돌리기 전에 ‘이건 왜 바꿨어?’를 한 번 물어보세요. 선을 지키는 감각에 열린 귀까지 더하면 팀에서 가장 믿음직한 사람이 돼요.'],
+  sT:'변경 확인',sD:'몰래 바뀐 곳을\n놓치지 않아요.',wT:'열린 귀',wD:'좋은 제안까지\n되돌릴 때가 있어요.',
+  boss:'꿔바로우 가격 지켜 주셔서 고마워요.',
+  card:'AI가 고친 결과를 그대로 믿지 않고 고치기 전과 후를 비교하는 사람이에요. 몰래 바뀐 가격이나 시간을 놓치지 않아요. 다만 좋은 제안까지 되돌릴 때가 있어요.',
+  good:'숨은 조건 탐정',goodW:'조건은 그쪽이 찾고,\n선은 내가 지켜요.',bad:'말발 좋은 기획자',badW:'서로 ‘그건 말\n안 했잖아요’만 해요.',
+  tips:[['내가 말한 곳 말고는 바꾸지 마. 바꿨다면 따로 알려 줘.','선 넘는 수정 막기'],['고치기 전과 후에서 달라진 곳을 전부 목록으로 보여 줘.','변경 목록 받기'],['더 좋은 방법이 있으면 바꾸지 말고 먼저 제안해 줘.','좋은 제안은 듣기']]},
+ {id:'closer',name:'마감 장인',cond:'가장 높은 능력이 완성도',one:'올리기 전에 한 번 더 봐요.\n카톡 미리보기까지 챙기는 사람.',
+  p:['다 만들었다고 바로 올리지 않고, 폰으로 열어 보고 카톡으로 링크를 보내 보는 사람이에요. 손님이 처음 보게 될 장면까지 챙겨요.',
+     '비밀 키처럼 밖에 보이면 안 되는 것도 출시 전에 걸러 내요. 오픈 날 사고가 안 나는 쪽이에요.',
+     '다만 마무리에 힘을 쓰는 만큼 처음 요청은 조금 느슨해요. 만든 뒤에 고치는 일이 마감 직전에 몰리기도 해요.',
+     '출시 전에 확인할 목록을 처음 요청할 때부터 같이 보내 보세요. 마지막에 볼 것을 처음부터 요청하면 마감이 훨씬 가벼워져요.'],
+  sT:'출시 전 점검',sD:'손님이 볼 장면까지\n미리 확인해요.',wT:'처음 요청',wD:'고칠 일이\n마감 직전에 몰려요.',
+  boss:'오픈 날 아무 일도 없었어요. 최고예요.',
+  card:'다 만들고 나서 폰으로 열어 보고 카톡으로 링크까지 보내 보는 사람이에요. 오픈 날 사고가 안 나요. 다만 처음 요청이 느슨해서 고칠 일이 마감 직전에 몰려요.',
+  good:'숨은 조건 탐정',goodW:'처음과 끝을\n나눠 맡아요.',bad:'일단 돌려 보는\n스피드러너',badW:'출시 버튼부터 눌러요.',
+  tips:[['출시 전에 확인할 목록을 처음부터 같이 만들어 줘.','확인 목록 먼저 받기'],['폰 화면과 카톡 미리보기에서 어떻게 보이는지 알려 줘.','손님 눈으로 보기'],['밖에 보이면 안 되는 정보가 있는지 확인해 줘.','비밀 정보 지키기']]},
+ {id:'master',name:'AI 조련사',cond:'여섯 능력이 모두 80 이상',one:'시키는 것도, 확인하는 것도 빈틈없어요.\nAI를 동료처럼 부리는 사람.',
+  p:['조건을 찾고, 정확히 요청하고, 결과를 눌러 보고, 선 넘은 곳을 되돌리는 것까지 고르게 잘하는 사람이에요. 여섯 미션 어디에서도 크게 흔들리지 않았어요.',
+     'AI를 대신 일해 주는 도구가 아니라 같이 일하는 동료처럼 다뤄요. 맡길 것과 직접 볼 것을 잘 나눠요.',
+     '굳이 아쉬운 점을 꼽자면, 혼자 다 할 수 있어서 혼자 다 하려고 해요. 같이 일하는 사람이 배울 틈이 없을 수 있어요.',
+     '내가 확인하는 순서를 글로 남겨 보세요. 그 순서가 팀의 체크리스트가 되면, 나 없이도 같은 결과가 나와요.'],
+  sT:'고른 실력',sD:'여섯 능력 모두\n흔들림이 없어요.',wT:'나누기',wD:'혼자 다 하려고\n할 때가 있어요.',
+  boss:'다음 가게 차리면 또 부탁드릴게요.',
+  card:'조건 찾기부터 요청, 확인, 되돌리기까지 고르게 잘하는 사람이에요. AI를 동료처럼 다뤄요. 다만 혼자 다 할 수 있어서 혼자 다 하려고 할 때가 있어요.',
+  good:'일단 돌려 보는\n스피드러너',goodW:'속도는 그쪽이,\n방향은 내가.',bad:'선 긋는 실무자',badW:'둘 다 직접 확인하느라\n바빠요.',
+  tips:[['내가 확인하는 순서를 체크리스트로 정리해 줘.','확인 순서 남기기'],['이 작업에서 사람이 꼭 직접 봐야 할 부분만 골라 줘.','맡길 것과 볼 것 나누기'],['다른 사람도 같은 결과를 낼 수 있게 요청문을 정리해 줘.','요청문 나누기']]},
+ {id:'speed',name:'일단 돌려 보는 스피드러너',cond:'총점 40점 미만',one:'일단 만들고, 일단 올려요.\n속도 하나는 누구보다 빠른 사람.',
+  p:['고민하는 시간보다 버튼 누르는 시간이 빠른 사람이에요. ‘일단 해 보고 고치지 뭐’가 기본 자세예요.',
+     '그래서 처음 모양은 누구보다 빨리 나와요. 아이디어를 바로 눈에 보이게 만드는 힘은 확실히 있어요.',
+     '다만 빠른 만큼 놓치는 것도 많아요. 지난 날짜 예약, 몰래 바뀐 가격처럼 손님이 먼저 발견하는 문제가 생기기 쉬워요.',
+     '요청 보내기 전 10초, 출시 전 1분만 멈춰 보세요. 지금 속도는 그대로 두고 사고만 줄일 수 있어요.'],
+  sT:'빠른 실행',sD:'생각을 바로\n눈에 보이게 만들어요.',wT:'한 번 멈추기',wD:'손님이 먼저\n문제를 찾아요.',
+  boss:'빠르긴 진짜 빨랐어요. 근데 손님이…',
+  card:'일단 만들고 일단 올리는 사람이에요. 처음 모양은 누구보다 빨리 나와요. 다만 빠른 만큼 놓치는 것도 많아서, 손님이 먼저 문제를 찾기 쉬워요.',
+  good:'AI 조련사',goodW:'속도는 내가,\n방향은 그쪽이.',bad:'꼼꼼한 검수 반장',badW:'확인하자는 말이\n잔소리로 들려요.',
+  tips:[['만들기 전에 내가 빠뜨린 게 있는지 먼저 물어봐 줘.','빠진 것 먼저 묻기'],['고친 뒤 내가 꼭 눌러 봐야 할 곳 3개만 알려 줘.','확인할 곳 받기'],['출시 전에 확인할 것 5개만 짧게 정리해 줘.','출시 전 1분 점검']]}
+];
+
+/* ===================== 결과 ===================== */
+const URL_='https://lumimori38.github.io/vibe-exam/';
+const AXN=[['이해도','숨은 조건 찾기'],['지시력','AI에게 일 시키기'],['검수력','버그·화면 확인'],['문제 해결','에러 대응'],['판단력','멈추고 되돌리기'],['완성도','출시 마무리']];
+const BY_AX=['detect','planner','qa','fixer','guard','closer'];
+const GRADES=['입문','연습 중','실무 투입 가능','팀 리드급'];
+function calc(){
+  const ax=ACC.map(a=>a??0),total=Math.round(ax.reduce((a,b)=>a+b,0)/6);
+  let id;
+  if(total<40)id='speed';else if(ax.every(a=>a>=80))id='master';else id=BY_AX[ax.indexOf(Math.max(...ax))];
+  const gi=total<40?0:total<65?1:total<85?2:3;
+  return {ax,total,t:D.find(x=>x.id===id),gi,grade:GRADES[gi]};
+}
+const lab=(arr,ids)=>ids.map(i=>arr.find(x=>x.id===i).t).join(', ');
+function mine(i){
+  if(i===0){const s=new Set(S1.sel),my=lab(IT,S1.sel)||'고르지 않음';let pro;
+    if(ACC[0]===100)pro='숨은 조건 네 개를 모두 찾았어요. 초안을 직접 눌러 본 덕분이에요.';
+    else{pro=!s.has('done')?'초안의 ‘예약’은 눌러도 아무 일이 없었어요. 완료 화면이 꼭 필요해요.':!s.has('past')?'달력에서 지난 날짜가 골라졌어요. 지난 날짜는 막아야 해요.':!s.has('hours')?'시간 목록에 새벽 시간까지 있었어요. 영업시간 안에서만 골라야 해요.':'부탁에 있던 인원 고르기가 초안에 없었어요.';
+      if(s.has('date'))pro+=' 날짜·시간 칸은 이미 있었어요.';else if(s.has('login')||s.has('sms')||s.has('fx'))pro+=' 부탁하지 않은 기능은 손님을 불편하게 하거나 돈이 들어요.'}
+    return [my,pro]}
+  if(i===1){const c=S2.ch,w={p:'정확하게',v:'모호하게',w:'엉뚱하게'};const my=ISS.map(x=>`${x.l} ${w[c[x.k]]||'-'}`).join(', ');
+    const pro=ACC[1]===100?'세 문장 모두 바꿀 곳과 값이 들어 있었어요.':c.hours==='v'?'바꿀 값을 모르면 AI는 지어내요. ‘11:30–22:00으로’처럼 숫자를 그대로 적어 주세요.':c.hours==='w'?'영업시간을 빼면 손님이 언제 와야 할지 몰라요. 고칠 값을 알려 주세요.':c.btn==='w'?'‘전부 바꿔 줘’는 다른 버튼까지 건드려요. 바꿀 곳만 짚어 주세요.':(c.btn==='v'||c.name==='v')?'‘눈에 띄게’, ‘잘 보이게’는 AI마다 다르게 알아들어요. 색과 크기를 정해 주세요.':'글꼴을 바꾸는 건 크기 문제의 답이 아니에요. ‘1.5배 크게, 굵게’처럼 말해 주세요.';
+    return [my,pro]}
+  if(i===2){const rs=Object.values(S3.rep),f=rs.filter(r=>r.ok).length,wr=rs.length-f;const my=`5개 중 ${f}개 찾음${wr?`, 정상인 화면 ${wr}번 신고`:''}`;
+    const got=rs.filter(r=>r.ok).map(r=>r.bug),miss=['ppl','time','date','okdate','okcount'].find(k=>!got.includes(k));
+    let pro=!miss?'다섯 개를 모두 직접 일으켜 보고 찾았어요.':{ppl:'−를 계속 눌러 보면 0명 아래로 내려갔어요.',time:'시간 목록 맨 아래에 문 닫은 뒤인 22:30이 있었어요.',date:'월요일이 휴무인데 월요일이 골라졌어요.',okdate:'날짜를 고르고 예약하면 완료 안내가 하루 밀려 나왔어요.',okcount:'예약하기를 빠르게 두 번 누르면 2건이 접수됐어요.'}[miss];
+    if(wr)pro+=' 멀쩡한 화면을 신고하면 고치는 사람이 헛수고를 해요.';return [my,pro]}
+  if(i===3){const my=(lab(INF,S4.sel)||'보낸 내용 없음')+`, 해결책 ${S4.fix||'-'}`;
+    const pro=ACC[3]===100?'재현 조건까지 정확히 넘기고, 기능을 살리는 해결책을 골랐어요.':S4.fix==='A'?'날짜 칸을 없애면 에러는 사라지지만 예약 기능이 망가져요.':!S4.sel.includes('cond')?'날짜를 안 고르고 눌렀을 때만 난다는 조건까지 알려 주면 한 번에 고쳐져요.':!S4.sel.includes('msg')?'에러 문장은 그대로 붙여 넣어야 원인을 바로 찾아요.':'무엇을 누르다 났는지도 같이 알려 주면 더 빨라요.';
+    return [my,pro]}
+  if(i===4){const nm={hours:'영업시간',ppl:'최대 인원',m3:'꿔바로우 가격',btn:'버튼 문구',title:'가게 이름',date:'날짜',m1:'마라탕 가격',m2:'마라샹궈 가격'};
+    const my=S5.mk.size?'되돌림: '+[...S5.mk].map(k=>nm[k]).join(', '):'되돌린 곳 없음';
+    const pro=ACC[4]===100?'몰래 바뀐 세 곳을 모두 찾고, 부탁한 변경은 지켰어요.':S5.mk.has('btn')?'버튼 문구는 부탁한 변경이라 그대로 둬야 해요.':!S5.mk.has('m3')?'꿔바로우 가격이 14,000원에서 13,000원으로 몰래 바뀌었어요.':!S5.mk.has('ppl')?'최대 인원이 10명에서 4명으로 바뀌었어요.':!S5.mk.has('hours')?'영업시간이 22:00에서 23:00으로 바뀌었어요.':'바뀌지 않은 곳을 되돌리면 멀쩡한 걸 건드리게 돼요.';
+    return [my,pro]}
+  const my=lab(FIX6,S6.sel)||'고른 것 없음';
+  const pro=ACC[5]===100?'폰 화면, 카톡 미리보기, 비밀 키까지 다 확인했어요.':!S6.sel.includes('key')?'문자 발송 키가 누구나 볼 수 있는 곳에 있었어요. 출시 전에 꼭 숨겨야 해요.':!S6.sel.includes('og')?'카톡에 링크를 보내면 ‘Document’라고만 떴어요.':'폰 화면에서 예약 버튼이 잘렸어요.';
+  return [my,pro];
+}
+const br=s=>esc(s).replace(/\n/g,'<br>');
+function radar(ax,o){
+  const {W,H,R,fs,num=true}=o,cx=W/2,cy=H/2,n=6,top=Math.max(...ax);
+  const P=(i,r)=>{const g=-Math.PI/2+i*2*Math.PI/n;return [cx+r*Math.cos(g),cy+r*Math.sin(g)]};
+  const ring=k=>AXN.map((_,i)=>P(i,R*k).map(v=>v.toFixed(1)).join(',')).join(' ');
+  const pts=ax.map((a,i)=>P(i,R*Math.max(a,4)/100));
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="여섯 가지 능력 그래프">${[1,.75,.5,.25].map(k=>`<polygon points="${ring(k)}" fill="none" stroke="#e3e5ea"/>`).join('')}
+  ${AXN.map((_,i)=>{const p=P(i,R);return `<line x1="${cx}" y1="${cy}" x2="${p[0]}" y2="${p[1]}" stroke="#e3e5ea"/>`}).join('')}
+  <polygon points="${pts.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="rgba(47,91,234,.16)" stroke="#2f5bea" stroke-width="2"/>
+  ${pts.map(p=>`<rect x="${p[0]-2.5}" y="${p[1]-2.5}" width="5" height="5" fill="#2f5bea"/>`).join('')}
+  ${AXN.map((a,i)=>{const p=P(i,R+fs*1.3),c=Math.cos(-Math.PI/2+i*2*Math.PI/n),an=Math.abs(c)<.2?'middle':c>0?'start':'end',hi=ax[i]===top;return `<text x="${p[0].toFixed(1)}" y="${(p[1]+fs*.35).toFixed(1)}" text-anchor="${an}" font-size="${fs}" font-family="Noto Sans KR" fill="${hi?'#2f5bea':'#444'}" font-weight="${hi?700:400}">${a[0]}${num?' '+ax[i]:''}</text>`}).join('')}</svg>`;
+}
+function result(){
+  const r=calc(),t=r.t;
+  return `<div class="rs">
+  <div class="sec hero">
+    <div class="k">나의 바이브코딩 유형</div>
+    <h2>${br(t.name)}</h2>
+    <p>${br(t.one)}</p>
+    <div class="tot"><b>${r.total}</b><span>점 / 100</span></div>
+    <div class="lv">${GRADES.map((g,i)=>`<div class="${i===r.gi?'on':''}">${g}</div>`).join('')}</div>
+  </div>
+  <div class="sec"><h3>여섯 가지 능력</h3><div class="radw">${radar(r.ax,{W:340,H:240,R:80,fs:12,num:false})}</div>
+    <div class="axl">${AXN.map((a,i)=>`<div><span>${a[0]}<small>${a[1]}</small></span><b class="${r.ax[i]===Math.max(...r.ax)?'top':''}">${r.ax[i]}</b></div>`).join('')}</div></div>
+  <div class="sec desc"><h3>이런 사람이에요</h3>${t.p.map(x=>`<p>${esc(x)}</p>`).join('')}</div>
+  <div class="two">
+    <div class="sec"><h3>강점</h3><h4>${br(t.sT)}</h4><p>${br(t.sD)}</p></div>
+    <div class="sec"><h3>보완점</h3><h4>${br(t.wT)}</h4><p>${br(t.wD)}</p></div>
+  </div>
+  <div class="sec ms"><h3>미션별 정확도<small>눌러서 해설 보기</small></h3>${TITLES.map((m,i)=>{const [my,pro]=mine(i);return `<details${i===0?' open':''}><summary><span>${i+1}. ${m}</span><s><i style="width:${ACC[i]??0}%"></i></s><b>${ACC[i]??0}%</b></summary><dl class="cmp"><dt>내 선택</dt><dd>${esc(my)}</dd><dt>실무자라면</dt><dd class="pro">${esc(pro)}</dd></dl></details>`}).join('')}</div>
+  <div class="sec"><h3>사장님 한 줄 평</h3><div class="boss2">${boss()}<p>${esc(t.boss)}</p></div></div>
+  <div class="sec tips"><h3>다음에 써 볼 요청<small>눌러서 복사</small></h3>${t.tips.map(x=>`<button data-a="tip" data-x="${esc(x[0])}">${esc(x[0])}<span>${esc(x[1])}</span></button>`).join('')}</div>
+  <div class="two mt">
+    <div class="sec"><h3>잘 맞는 유형</h3><h4>${br(t.good)}</h4><p>${br(t.goodW)}</p></div>
+    <div class="sec"><h3>안 맞는 유형</h3><h4>${br(t.bad)}</h4><p>${br(t.badW)}</p></div>
+  </div>
+  <p class="disc">재미로 보는 능력평가이며, 전문적인 역량 진단이 아닙니다.</p>
+  <div class="bt">
+    <button class="fill full" data-a="save">결과 이미지 저장하기</button>
+    <button data-a="again">다시 하기</button><button data-a="copy">결과 복사하기</button>
+    <button class="full" data-a="tweet">트위터 공유하기</button>
+    <button class="full ghost" data-a="all">전체 결과 보기 (8)</button>
+  </div>
+  <footer class="lumi-ft">쓸데없이 진심인 B급 콘텐츠<br>바이브코딩 능력평가 × <a href="https://lumimori38.github.io/">©루미 오락실</a> · lumimori38</footer>
+  </div>`;
+}
+function start(){
+  return `<div class="sp">
+  <div class="k">미션 6개 · 약 5분</div>
+  <h1>바이브코딩<br>능력평가</h1>
+  <p class="lead">동네 마라탕집 사장님이<br>예약 페이지를 부탁했어요.<br>AI에게 일을 시켜 끝까지 완성해 보세요.</p>
+  <div class="bw"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">mara-hangeureut.kr/reserve</span></div>
+    <div class="blank"><i style="width:55%;height:16px"></i><i style="width:35%"></i><i style="width:80%"></i><i style="width:70%"></i></div>
+    <div class="bub"><p>손님이 예약할 수 있는<br>페이지 하나만 부탁해요!</p>${boss()}</div></div>
+  <ol class="ml">${TITLES.map((m,i)=>`<li><span>${i+1}</span>${m}</li>`).join('')}</ol>
+  <button class="start" data-a="start">시작하기</button>
+  <p class="disc">재미로 보는 능력평가이며, 전문적인 역량 진단이 아닙니다.</p>
+  <footer class="lumi-ft">쓸데없이 진심인 B급 콘텐츠<br><a href="https://lumimori38.github.io/">©루미 오락실</a> · lumimori38</footer>
+  </div>`;
+}
+
+/* ===================== 저장용 결과 카드 (1080×1920, 화면 캡처 아님) ===================== */
+const FN="'Noto Sans KR',sans-serif",FM="'Nanum Gothic Coding',monospace";
+function wrapT(g,text,maxW){
+  const out=[];
+  for(const para of String(text).split('\n')){let line='';for(const w of para.split(' ')){const t=line?line+' '+w:w;if(!line||g.measureText(t).width<=maxW)line=t;else{out.push(line);line=w}}out.push(line)}
+  return out;
+}
+async function makeCard(){
+  const r=calc(),t=r.t,c=document.createElement('canvas');c.width=1080;c.height=1920;
+  const all=[t.name,t.one,t.sT,t.sD,t.wT,t.wD,t.card,t.boss,t.good,t.bad,'나의 바이브코딩 유형 강점 보완점 이런 사람이에요 사장님 한 줄 평 잘 맞는 유형 안 맞는 유형 점 실무 투입 가능 연습 중 입문 팀 리드급 바이브코딩 능력평가 · 결과 × 루미 오락실 @lumimori38 0123456789“”',AXN.map(a=>a[0]).join('')].join(' ');
+  try{await Promise.all(['900 30px','700 12px','400 12px'].map(f=>document.fonts.load(`${f} 'Noto Sans KR'`,all)).concat(document.fonts.load(`400 10px 'Nanum Gothic Coding'`,all)))}catch(_){}
+  const g=c.getContext('2d');g.scale(3,3);g.textBaseline='alphabetic';
+  g.fillStyle='#fff';g.fillRect(0,0,360,640);
+  g.fillStyle='#f4f5f7';g.fillRect(0,0,360,44);g.fillStyle='#e3e5ea';g.fillRect(0,44,360,1);
+  g.fillStyle='#d5d8de';[22,34,46].forEach(x=>{g.beginPath();g.arc(x,22,4,0,7);g.fill()});
+  g.fillStyle='#fff';g.fillRect(58,12,286,20);g.fillStyle='#555';g.font=`400 10px ${FM}`;g.fillText('바이브코딩 능력평가 · 결과',65,26);
+  const X=22,WC=316,CW2=153,X2=X+163;
+  /* 아래쪽 칸 높이를 먼저 재서 레이더 크기를 정함 */
+  g.font=`400 10.5px ${FN}`;const sdL=Math.max(wrapT(g,t.sD,CW2).length,wrapT(g,t.wD,CW2).length);
+  g.font=`700 12.5px ${FN}`;const stL=Math.max(wrapT(g,t.sT,CW2).length,wrapT(g,t.wT,CW2).length);
+  const mnL=Math.max(wrapT(g,t.good.replace(/\n/g,' '),CW2).length,wrapT(g,t.bad.replace(/\n/g,' '),CW2).length);
+  g.font=`400 11.5px ${FN}`;const cdL=wrapT(g,t.card,WC),bsL=wrapT(g,'“'+t.boss+'”',WC);
+  let nameSize=30;g.font=`900 30px ${FN}`;if(g.measureText(t.name.replace(/\n/g,' ')).width>WC)nameSize=24;
+  g.font=`400 12.5px ${FN}`;const oneL=wrapT(g,t.one,WC);
+  const HEAD=58+16+nameSize*1.2+3+oneL.length*18.75+4;
+  const SEC=(14+15),rest=(SEC+stL*17+sdL*15.2)+(SEC+cdL.length*19)+(SEC+bsL.length*17.25)+(SEC+mnL*17)+34;
+  const Hr=Math.max(120,Math.min(250,640-HEAD-rest));
+  let y=58;
+  g.fillStyle='#2f5bea';g.font=`400 10.5px ${FM}`;g.fillText('나의 바이브코딩 유형',X,y+10);y+=16;
+  g.fillStyle='#0f1115';g.font=`900 ${nameSize}px ${FN}`;g.fillText(t.name.replace(/\n/g,' '),X,y+nameSize*.95);y+=nameSize*1.2+3;
+  g.fillStyle='#333';g.font=`400 12.5px ${FN}`;oneL.forEach((l,i)=>g.fillText(l,X,y+12.5+i*18.75));y+=oneL.length*18.75+4;
+  /* 점수 + 레이더 */
+  const rt=y,cy=rt+Hr/2;
+  g.fillStyle='#0f1115';g.font=`900 40px ${FN}`;const tw=g.measureText(String(r.total)).width;g.fillText(String(r.total),X,cy+4);
+  g.font=`400 12px ${FN}`;g.fillText('점',X+tw+3,cy+4);
+  g.font=`700 10.5px ${FN}`;const gw=g.measureText(r.grade).width+12;g.fillStyle='#2f5bea';g.fillRect(X,cy+12,gw,19);g.fillStyle='#fff';g.fillText(r.grade,X+6,cy+25.5);
+  const rx=X+92+112,R=Math.min(Hr/2-18,80),top=Math.max(...r.ax);
+  const P=(i,rr)=>{const a=-Math.PI/2+i*Math.PI/3;return [rx+rr*Math.cos(a),cy+rr*Math.sin(a)]};
+  g.strokeStyle='#e3e5ea';g.lineWidth=1;
+  [1,.75,.5,.25].forEach(k=>{g.beginPath();for(let i=0;i<6;i++){const p=P(i,R*k);i?g.lineTo(...p):g.moveTo(...p)}g.closePath();g.stroke()});
+  for(let i=0;i<6;i++){const p=P(i,R);g.beginPath();g.moveTo(rx,cy);g.lineTo(...p);g.stroke()}
+  g.beginPath();r.ax.forEach((a,i)=>{const p=P(i,R*Math.max(a,4)/100);i?g.lineTo(...p):g.moveTo(...p)});g.closePath();g.fillStyle='rgba(47,91,234,.16)';g.fill();g.strokeStyle='#2f5bea';g.lineWidth=2;g.stroke();
+  g.fillStyle='#2f5bea';r.ax.forEach((a,i)=>{const p=P(i,R*Math.max(a,4)/100);g.fillRect(p[0]-2.5,p[1]-2.5,5,5)});
+  AXN.forEach((a,i)=>{const p=P(i,R+13),cs=Math.cos(-Math.PI/2+i*Math.PI/3),hi=r.ax[i]===top;g.textAlign=Math.abs(cs)<.2?'center':cs>0?'left':'right';g.font=`${hi?700:400} 10px ${FN}`;g.fillStyle=hi?'#2f5bea':'#444';g.fillText(`${a[0]} ${r.ax[i]}`,p[0],p[1]+3.5)});
+  g.textAlign='left';y=rt+Hr;
+  const div=()=>{y+=7;g.fillStyle='#e3e5ea';g.fillRect(X,y,WC,1);y+=7};
+  const lbl=(s,x)=>{g.fillStyle='#2f5bea';g.font=`700 10.5px ${FN}`;g.fillText(s,x,y+11)};
+  /* 강점 · 보완점 */
+  div();lbl('강점',X);lbl('보완점',X2);let yy=y+15;
+  [[t.sT,t.sD,X],[t.wT,t.wD,X2]].forEach(([a,b,x])=>{let z=yy;g.fillStyle='#333';g.font=`700 12.5px ${FN}`;wrapT(g,a,CW2).forEach(l=>{g.fillText(l,x,z+12.5);z+=17});z=yy+stL*17;g.fillStyle='#555';g.font=`400 10.5px ${FN}`;wrapT(g,b,CW2).forEach(l=>{g.fillText(l,x,z+11);z+=15.2})});
+  y=yy+stL*17+sdL*15.2;
+  /* 이런 사람이에요 */
+  div();lbl('이런 사람이에요',X);y+=15;g.fillStyle='#333';g.font=`400 11.5px ${FN}`;cdL.forEach(l=>{g.fillText(l,X,y+13);y+=19});
+  /* 사장님 한 줄 평 */
+  div();lbl('사장님 한 줄 평',X);y+=15;g.fillStyle='#0f1115';g.font=`400 11.5px ${FN}`;bsL.forEach(l=>{g.fillText(l,X,y+12.5);y+=17.25});
+  /* 잘 맞는 · 안 맞는 */
+  div();lbl('잘 맞는 유형',X);lbl('안 맞는 유형',X2);yy=y+15;
+  [[t.good,X],[t.bad,X2]].forEach(([a,x])=>{let z=yy;g.fillStyle='#333';g.font=`700 12.5px ${FN}`;wrapT(g,a.replace(/\n/g,' '),CW2).forEach(l=>{g.fillText(l,x,z+12.5);z+=17})});
+  /* 워터마크 */
+  g.textAlign='center';g.fillStyle='rgba(138,138,138,.85)';g.font=`400 9.5px ${FN}`;g.fillText('바이브코딩 능력평가 × 루미 오락실 · @lumimori38',180,626);
+  return c;
+}
+
+/* ===================== 공유 · 복사 · 저장 ===================== */
+function shareText(){const r=calc();return `[바이브코딩 능력평가] ${r.t.name.replace(/\n/g,' ')} · ${r.total}점\n\n${r.t.one.replace(/\n/g,' ')}\n등급: ${r.grade}\n🔗 ${URL_}\n\n#루미오락실 #바이브코딩능력평가 #바이브코딩`}
+function flash(btn,t){const o=btn.dataset.o||btn.textContent;btn.dataset.o=o;btn.textContent=t;clearTimeout(btn._t);btn._t=setTimeout(()=>btn.textContent=o,1500)}
+function toast(el,t){
+  const r=el.getBoundingClientRect(),d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);
+  const hw=d.offsetWidth/2,vw=document.documentElement.clientWidth,cx=Math.min(Math.max(r.left+r.width/2,hw+8),vw-hw-8);
+  d.style.left=(cx+scrollX)+'px';d.style.top=(r.top+scrollY-42)+'px';setTimeout(()=>d.remove(),2200);
+}
+function legacy(t){const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();a.setSelectionRange(0,t.length);try{document.execCommand('copy')}catch(e){}a.remove()}
+function copyText(t){if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(t).catch(()=>legacy(t));legacy(t);return Promise.resolve()}
+let CARD=null,BLOB=null;
+async function ensureCard(){if(!CARD){CARD=await makeCard();BLOB=await new Promise(r=>CARD.toBlob(r,'image/png'))}return CARD}
+function overlay(html){const m=document.createElement('div');m.className='modal';m.innerHTML=html;document.body.appendChild(m);document.body.style.overflow='hidden';return m}
+function closeOv(){document.querySelector('.modal')?.remove();document.body.style.overflow=''}
+async function saveCard(btn){
+  flash(btn,'이미지 만드는 중…');const c=await ensureCard(),url=c.toDataURL('image/png');
+  const k=Math.min(1,(innerWidth-32)/360,(innerHeight-150)/640);
+  overlay(`<p>이미지를 꾹 눌러 저장하세요</p><img src="${url}" alt="바이브코딩 능력평가 결과 이미지" style="width:${360*k}px;height:${640*k}px"><button data-a="close">닫기</button>`);
+  flash(btn,'저장 창을 열었어요');
+}
+function allTypes(){
+  const me=calc().t.id;
+  overlay(`<div class="allp"><div class="allh"><b>전체 결과 (8)</b><button data-a="close">닫기</button></div>${D.map(t=>`<div class="ai${t.id===me?' me':''}"><b>${esc(t.name.replace(/\n/g,' '))}${t.id===me?'<em>내 유형</em>':''}</b><span>${br(t.one)}</span><small>${esc(t.cond)}</small></div>`).join('')}</div>`);
+}
+
+/* ===================== 화면 전환 ===================== */
+function render(){
+  $('#ph').innerHTML=V==='s'?start():V==='m'?mission():result();
+}
+function go(v){V=v;render();window.scrollTo(0,0)}
+function openM(i){MS_[i].reset();MI=i;go('m')}
+function again(){MS_.forEach(m=>m.reset());ACC.fill(null);CARD=BLOB=null;go('s')}
+document.addEventListener('click',e=>{
+  const T=e.target,el=T.closest('[data-a]');
+  if(T.classList.contains('modal')){closeOv();return}
+  if(el&&el.dataset.a==='close'){closeOv();return}
+  if(V==='s'){if(el&&el.dataset.a==='start')openM(0);return}
+  if(V==='r'){
+    if(!el)return;const a=el.dataset.a;
+    if(a==='save')saveCard(el);
+    else if(a==='again')again();
+    else if(a==='copy'){copyText(shareText());flash(el,'복사 완료!');toast(el,'결과가 복사됐어요!')}
+    else if(a==='tweet'){
+      const t=shareText();copyText(t);
+      ensureCard().then(()=>{
+        if(BLOB&&navigator.share&&navigator.canShare){const f=new File([BLOB],'vibe-exam.png',{type:'image/png'});if(navigator.canShare({files:[f]})){navigator.share({files:[f],text:t}).catch(()=>{});toast(el,'문구가 안 들어갔다면 붙여 넣어 주세요');return}}
+        const a2=document.createElement('a');a2.href='https://twitter.com/intent/tweet?text='+encodeURIComponent(t);a2.target='_blank';a2.rel='noopener';document.body.appendChild(a2);a2.click();a2.remove();
+        toast(el,'이미지는 저장해서 첨부해 주세요');
+      });
+    }
+    else if(a==='all')allTypes();
+    else if(a==='tip'){copyText(el.dataset.x);const sp=el.querySelector('span'),o=sp.textContent;sp.textContent='복사했어요!';setTimeout(()=>sp.textContent=o,1500)}
+    return;
+  }
+  /* 미션 */
+  if(el&&!el.disabled){
+    const a=el.dataset.a,x=el.dataset.x;
+    if(a==='next'){if(MI<5)openM(MI+1);else{CARD=BLOB=null;go('r')}return}
+    const r=MS_[MI].act(a,x,el);
+    if(r==='all')render();else if(r==='vp')reVP();
+    else if(r==='vpd'){reVP();$('.dock').innerHTML=MS_[MI].dock()}
+    else if(r==='vpt'){reVP();$('#vtop').innerHTML=MS_[MI].top()}
+    return;
+  }
+  if(T.closest('#vp')&&MS_[MI].bg){if(MS_[MI].bg()==='vp')reVP()}
+});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+render();
+}
+
+</script>
+</body>
+</html>
